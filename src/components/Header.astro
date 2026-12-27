@@ -1,0 +1,18 @@
+---
+const links = [
+    { href: '/', label: 'Home' },
+    // { href: '/about/', label: 'About' },
+    // { href: '/services/', label: 'Services' },
+    // { href: '/resources/', label: 'Resources' },
+    // { href: '/contact/', label: 'Contact' }
+];
+---
+<header>
+    <a href="/" class="brand">Stephen Bammy LLC</a>
+    <nav aria-label="Main">
+        <ul>
+            {links.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>))}
+        </ul>
+    </nav>
+</header>
