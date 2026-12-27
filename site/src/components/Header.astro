@@ -1,4 +1,5 @@
 ---
+import logo from '../assets/logo-horizontal.svg';
 const links = [
     { href: '/', label: 'Home' },
     // { href: '/about/', label: 'About' },
@@ -8,7 +9,9 @@ const links = [
 ];
 ---
 <header>
-    <a href="/" class="brand">Stephen Bammy LLC</a>
+    <a href="/" class="brand">
+        <img src={logo.src} alt="Stephen Bammy LLC" width="222" height="48" />
+    </a>
     <nav aria-label="Main">
         <ul>
             {links.map((link) => (
