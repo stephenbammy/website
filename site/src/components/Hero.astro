@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import team from '../assets/team.jpg';
+---
+<section class="hero photo">
+    <Image src={team} alt="" widths={[640, 1024, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <h1>Stephen Bammy LLC</h1>
+    <p class="tag">…you first</p>
+    <p class="intro">
+        Explore our comprehensive range of services designed to meet your needs and exceed your
+        expectations. With a team of licensed professionals dedicated to your success, you can
+        trust us to deliver exceptional results with integrity and efficiency.
+    </p>
+    <a class="btn" href="tel:+13177486889">Call us today</a>
+</section>
+
+<style>
+    .hero {
+        --tint: #1a1414;
+        min-height: 1102px;
+        padding-top: 407px;
+        text-align: center;
+        color: #fff;
+    }
+    h1 { font: 500 52px/1.3 Georgia, Gelasio, serif; color: var(--gold); }
+    .tag { font: 400 52px/1.3 Cookie, cursive; letter-spacing: 5px; color: var(--blue); }
+    .intro { width: min(570px, 100% - 40px); margin: 15px auto 25px; }
+
+    @media (max-width: 767px) {
+        .hero { min-height: 875px; padding-top: 320px; }
+        h1, .tag { font-size: 32px; }
+    }
+</style>
