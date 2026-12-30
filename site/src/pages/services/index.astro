@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Consultation from '../../components/Consultation.astro';
+
+const services = [
+    {
+        name: 'Personal Taxes',
+        points: ['File with a Licensed Tax Pro', 'Audit and Tax Notice Support', 'Tax Refund Status'],
+        icon: 'M9 14l6 -6M9 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0M14 13.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2',
+    },
+    {
+        name: 'Business Taxes',
+        points: ['Tax Planning Advisory', 'Audit and Tax Notice Support', 'Tax Refund Status'],
+        icon: 'M3 21l18 0M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4M5 21l0 -10.15M19 21l0 -10.15M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4',
+    },
+    {
+        name: 'Non-Legal Immigration Assistance',
+        points: ['Immigration Form Assistance', 'Translation for Immigrants', 'Transcription of Immigrant Information'],
+        icon: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18',
+    },
+    {
+        name: 'Payroll & Salary',
+        points: ['Payroll Management Advisory', 'Salary Administration Advisory', 'Compensation Handling Advisory'],
+        icon: 'M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0',
+    },
+    {
+        name: 'Notary',
+        points: ['Identity Screening for Signers', 'Property Deeds for Clients', 'Divorce Decrees for Clients'],
+        icon: 'M21 17.85h-18c0 -4.05 1.421 -4.05 3.79 -4.05c5.21 0 1.21 -4.59 1.21 -6.8a4 4 0 1 1 8 0c0 2.21 -4 6.8 1.21 6.8c2.369 0 3.79 0 3.79 4.05M5 21h14',
+    },
+    {
+        name: 'Business Registration',
+        points: ['Legally Register Your Business', 'Launch Your Business Smoothly', 'Meet Business Regulations'],
+        icon: 'M14 3v4a1 1 0 0 0 1 1h4M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5M3 14a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M4.5 17l-1.5 5l3 -1.5l3 1.5l-1.5 -5',
+    },
+];
+---
+<BaseLayout
+    title="Services"
+    description="Personal and business taxes, non-legal immigration assistance, payroll, notary and business registration in Indianapolis."
+>
+    <PageBanner title="Services" />
+
+    <section class="services">
+        <div class="wrap">
+            <p class="kicker">Our Services</p>
+            <h2 class="title">What Services We Offer</h2>
+            <p class="lead">
+                Explore our range of services tailored to your needs. From tax preparation to
+                immigration assistance and notary services.
+            </p>
+            <ul class="cards">
+                {services.map((service) => (
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d={service.icon} /></svg>
+                        <div>
+                            <h3>{service.name}</h3>
+                            <ul>
+                                {service.points.map((point) => <li>{point}</li>)}
+                            </ul>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <Consultation />
+</BaseLayout>
+
+<style>
+    .services { padding-block: 110px; }
+    .title { margin: 13px 0 14px; }
+    .lead { max-width: 560px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 44px; }
+    .cards > li {
+        display: flex;
+        gap: 20px;
+        padding: 32px 24px;
+        border-radius: 8px;
+        box-shadow: 0 0 22px rgb(35 25 1 / 0.09);
+    }
+    .cards svg { flex: none; width: 42px; height: 42px; color: var(--gold); }
+    h3 { margin-bottom: 10px; font: 500 20px/1.2 Poppins, sans-serif; color: var(--dark); }
+
+    @media (max-width: 1000px) {
+        .cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 767px) {
+        .services { padding-block: 70px; }
+        .cards { grid-template-columns: 1fr; gap: 20px; }
+        h3 { font-size: 18px; }
+    }
+</style>
