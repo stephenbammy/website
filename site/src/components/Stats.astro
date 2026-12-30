@@ -27,12 +27,45 @@ const stats = [
         {stats.map((stat) => (
             <li>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d={stat.icon} /></svg>
-                <p class="number">{stat.number}<span>+</span></p>
+                <p class="number" data-end={stat.number.replace(',', '')}>{stat.number}<span>+</span></p>
                 <p>{stat.label}</p>
             </li>
         ))}
     </ul>
 </section>
+
+<script>
+    const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function countUp(box: HTMLElement) {
+        const text = box.firstChild!;
+        const end = Number(box.dataset.end);
+        const start = performance.now();
+
+        function step(now: number) {
+            const progress = Math.min(Math.max((now - start) / 2000, 0), 1);
+            text.textContent = Math.round(end * progress).toLocaleString('en-US');
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    if (!calmMotion) {
+        const watcher = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                watcher.unobserve(entry.target);
+                countUp(entry.target as HTMLElement);
+            }
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-end]').forEach((box) => {
+            box.style.minWidth = `${box.offsetWidth}px`;
+            box.firstChild!.textContent = '0';
+            watcher.observe(box);
+        });
+    }
+</script>
 
 <style>
     ul {
