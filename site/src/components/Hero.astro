@@ -18,30 +18,20 @@ import team from '../assets/team.jpg';
 
 <style>
     .hero {
+        --tint: #1a1414;
         display: grid;
         align-items: center;
-        min-height: min(100svh, 760px);
+        min-height: min(100svh, 1102px);
         padding-block: 130px 50px;
-        background: var(--dark);
+        text-align: center;
         color: #fff;
     }
-    .hero > img { left: auto; right: 0; width: 60%; object-position: 50% 25%; }
-    .hero::before {
-        opacity: 1;
-        background:
-            linear-gradient(rgb(37 36 37 / 0.6), transparent 180px),
-            linear-gradient(90deg, var(--dark) 40%, rgb(37 36 37 / 0.2) 62%);
-    }
-    h1 { font: 500 clamp(34px, 3.6vw, 54px)/1.2 Georgia, Gelasio, serif; color: var(--gold); }
-    .tag { font: 400 clamp(52px, 6vw, 88px)/1.1 Cookie, cursive; letter-spacing: 2px; color: #35b6f5; }
-    .intro { max-width: 440px; margin: 14px 0 28px; font-size: 17px; }
+    .hero > img { object-position: 50% 30%; }
+    h1 { font: 500 52px/1.3 Georgia, Gelasio, serif; color: var(--gold); }
+    .tag { font: 400 52px/1.3 Cookie, cursive; letter-spacing: 5px; color: var(--blue); }
+    .intro { width: min(570px, 100% - 20px); margin: 15px auto 25px; }
 
-    @media (max-width: 900px) {
-        .hero { min-height: 0; padding-block: 390px 48px; text-align: center; }
-        .hero > img { inset: 50px 0 auto; width: 100%; height: 370px; object-position: 45% 0; }
-        .hero::before {
-            background: linear-gradient(var(--dark) 50px, rgb(37 36 37 / 0.2) 130px, rgb(37 36 37 / 0.2) 260px, var(--dark) 415px);
-        }
-        .intro { margin-inline: auto; font-size: 16px; }
+    @media (max-width: 767px) {
+        h1, .tag { font-size: 34px; }
     }
 </style>
