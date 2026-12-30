@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import desk from '../assets/desk.jpg';
+import taxes from '../assets/taxes.jpg';
+import immigration from '../assets/immigration.jpg';
+import notary from '../assets/notary.jpg';
+
+const services = [
+    {
+        name: 'Personal and Business Taxes',
+        photo: taxes,
+        alt: 'Going over tax paperwork with a client',
+        points: ['File with a Licensed Tax Professional', 'Audit and Tax Notice Support', 'Tax Refund Status'],
+    },
+    {
+        name: 'Non-Legal Immigration Assistance',
+        photo: immigration,
+        alt: 'Shaking hands with a client across the desk',
+        points: ['Transcription of Immigrant Information', 'Immigration Form Assistance', 'Translation for Immigrants'],
+    },
+    {
+        name: 'Notary Services',
+        photo: notary,
+        alt: 'Reviewing a document with a client',
+        points: ['Identity Screening for Signers', 'Property Deeds for Clients', 'Divorce Decrees for Clients'],
+    },
+];
+---
+<section>
+    <div class="band photo">
+        <Image src={desk} alt="" widths={[640, 1024, 1600]} sizes="100vw" />
+    </div>
+    <p class="kicker">Our Services</p>
+    <h2 class="title">Let’s See Our Latest Services</h2>
+    <p class="lead">
+        Explore our range of services tailored to your needs. From tax preparation to immigration
+        assistance and notary services.
+    </p>
+    <ul class="wrap cards">
+        {services.map((service) => (
+            <li>
+                <Image src={service.photo} alt={service.alt} width={680} height={450} />
+                <h3>{service.name}</h3>
+                <ul>
+                    {service.points.map((point) => <li>{point}</li>)}
+                </ul>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    section { position: relative; padding-block: 108px 110px; text-align: center; color: #fff; }
+    .band { --tint: #1e1e1e; position: absolute; inset: 0 0 auto; z-index: -1; height: 580px; }
+    .title { margin: 13px 0 16px; color: #fff; }
+    .lead { width: min(547px, 100% - 60px); margin: 0 auto 41px; }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        padding: 30px 30px 40px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 22px rgb(35 25 1 / 0.09);
+        color: var(--grey);
+    }
+    .cards img { width: 100%; border-radius: 8px; transition: transform 0.4s; }
+    .cards > li:hover img { transform: translateY(-4px); }
+    h3 { margin: 22px 0 14px; font: 500 20px/1.2 Poppins, sans-serif; color: var(--dark); }
+
+    @media (max-width: 767px) {
+        section { padding-block: 80px 70px; }
+        .cards { grid-template-columns: 1fr; gap: 34px; padding: 20px 20px 30px; }
+        h3 { font-size: 18px; }
+    }
+</style>
