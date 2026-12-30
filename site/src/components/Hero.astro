@@ -12,7 +12,10 @@ import team from '../assets/team.jpg';
             expectations. With a team of licensed professionals dedicated to your success, you can
             trust us to deliver exceptional results with integrity and efficiency.
         </p>
-        <a class="btn" href="tel:+13177486889">Call us today</a>
+        <div class="buttons">
+            <a class="btn" href="/services/">Explore</a>
+            <a class="btn outline" href="tel:+13177486889">Call us today</a>
+        </div>
     </div>
 </section>
 
@@ -30,6 +33,9 @@ import team from '../assets/team.jpg';
     h1 { font: 500 52px/1.3 Georgia, Gelasio, serif; color: var(--gold); }
     .tag { font: 400 52px/1.3 Cookie, cursive; letter-spacing: 5px; color: var(--blue); }
     .intro { width: min(570px, 100% - 20px); margin: 15px auto 25px; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .outline { background: transparent; box-shadow: inset 0 0 0 2px #fff; color: #fff; }
+    .outline:hover { background: #fff; color: var(--dark); }
 
     @media (max-width: 767px) {
         h1, .tag { font-size: 34px; }
