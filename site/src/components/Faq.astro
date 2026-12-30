@@ -1,0 +1,64 @@
+---
+const questions = [
+    {
+        question: 'Where can I find more information?',
+        answer: 'Explore our website, or call us at (317) 748-6889. We’re here to help!',
+    },
+    {
+        question: 'What kinds of payment do you accept?',
+        answer: 'You can pay by cash, bank transfer or card, whichever suits you best.',
+    },
+    {
+        question: 'How can I make an appointment?',
+        answer: 'Call us at (317) 748-6889 or email bamidele@stephenbammy.com, and we’ll find a time for you to stop by.',
+    },
+];
+---
+<section>
+    <div class="wrap">
+        <div>
+            <p class="kicker">FAQ</p>
+            <h2 class="title">Frequently Asked Questions</h2>
+            <p>Quick answers to what our clients ask us most.</p>
+        </div>
+        <div class="list">
+            {questions.map((item) => (
+                <details>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                </details>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    section { padding-block: 0 110px; }
+    .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; }
+    .title { margin: 17px 0 16px; }
+    .list { display: grid; align-content: start; gap: 20px; }
+
+    details { border-radius: 6px; box-shadow: 0 0 22px rgb(35 25 1 / 0.09); }
+    summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 22px 24px;
+        list-style: none;
+        color: var(--dark);
+        font-weight: 400;
+        cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--gold); font-size: 26px; line-height: 1; }
+    details[open] summary::after { content: '–'; }
+    details p { padding: 0 24px 24px; overflow-wrap: anywhere; }
+
+    @media (max-width: 767px) {
+        section { padding-bottom: 70px; }
+        .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+        summary { padding: 18px; }
+        details p { padding: 0 18px 18px; }
+    }
+</style>
