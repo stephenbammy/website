@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import desk from '../assets/desk.jpg';
+const { title } = Astro.props;
+---
+<section class="photo">
+    <Image src={desk} alt="" widths={[640, 1024, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <h1>{title}</h1>
+    <nav aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="arrow" aria-hidden="true">›</span>
+        <span aria-current="page">{title}</span>
+    </nav>
+</section>
+
+<style>
+    section { --tint: #1a1414; padding: 190px 20px 110px; text-align: center; color: #fff; }
+    h1 { font: 500 36px/1.2 Poppins, sans-serif; }
+    nav { margin-top: 12px; font-weight: 400; }
+    .arrow { margin-inline: 8px; color: var(--gold); }
+    a:hover { color: var(--gold); }
+
+    @media (max-width: 767px) {
+        section { padding-block: 150px 70px; }
+        h1 { font-size: 28px; }
+    }
+</style>
