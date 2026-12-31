@@ -2,7 +2,7 @@
 const questions = [
     {
         question: 'Where Can I Find More Information?',
-        answer: 'For additional details and inquiries, explore our website or reach out to our customer support team on the contact page. We’re here to help!',
+        answer: 'For additional details and inquiries, explore our website or reach out to our customer support team on the <a href="/contact/">contact page</a>. We’re here to help!',
     },
     {
         question: 'What Kinds of Payment Do You Accept?',
@@ -24,7 +24,7 @@ const questions = [
             {questions.map((item) => (
                 <details>
                     <summary>{item.question}</summary>
-                    <p>{item.answer}</p>
+                    <p set:html={item.answer} />
                 </details>
             ))}
         </div>
@@ -52,6 +52,8 @@ const questions = [
     summary::-webkit-details-marker { display: none; }
     summary::after { content: '+'; color: var(--gold-dark); font-size: 26px; line-height: 1; }
     details[open] summary::after { content: '–'; }
+    details :global(a) { text-decoration: underline; color: var(--dark); }
+    details :global(a:hover) { color: var(--gold-dark); }
     details p { padding: 0 24px 24px; overflow-wrap: anywhere; }
 
     @media (max-width: 767px) {
