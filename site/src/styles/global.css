@@ -4,15 +4,24 @@
 @font-face { font-family: Poppins; src: url('../assets/fonts/poppins-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: Cookie; src: url('../assets/fonts/cookie.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: Gelasio; src: url('../assets/fonts/gelasio.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Playfair; src: url('../assets/fonts/playfair-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 /* Brand colors */
 :root {
-    --gold: #fcbc45;
-    --dark: #252425;
+    --gold: #D4A445;        /* brand name, review button */
+    --orange: #F2871D;      /* main buttons */
+    --orange-text: #B95E05; /* small orange text on white */
+    --ink: #111111;         /* headings */
+    --body: #2E2E2E;        /* body text */
+    --muted: #555555;       /* secondary text */
+    --alt: #F5F5F4;         /* alternate section background */
+
+    /* Old names, kept so existing pages don't break while we redesign */
+    --dark: var(--ink);
+    --grey: var(--body);
+    --black: var(--ink);
     --gold-dark: #8a5a00;
-    --grey: #5f5f5f;
-    --blue: #0693e3;
-    --black: #070707;
+    --blue: #0693e3;        /* focus outline only */
 }
 
 /* Clear the browser's default spacing */
