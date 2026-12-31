@@ -50,16 +50,16 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     height: 56px;
-    padding: 0 40px;
-    background: var(--gold);
-    color: var(--dark);
-    border-radius: 5px;
-    font: 500 16px/1 Poppins, sans-serif;
-    text-transform: uppercase;
-    transition: background-color 0.3s, color 0.3s;
+    padding: 0 30px;
+    background: var(--orange);
+    color: var(--ink);
+    border-radius: 99px;
+    font: 600 15px/1 Poppins, sans-serif;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.btn:hover { background: var(--dark); color: #fff; }
+.btn:hover { background: var(--ink); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px rgb(0 0 0 / 0.18); }
 
 @media (max-width: 767px) {
     body { font-size: 14px; }

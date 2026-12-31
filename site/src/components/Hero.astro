@@ -1,43 +1,96 @@
 ---
 import { Image } from 'astro:assets';
 import team from '../assets/team.jpg';
+
+// The proof row under the buttons. Only facts we can back up.
+const proof = [
+    { big: '25+', small: 'years of experience' },
+    { big: 'FCA', small: 'Chartered Accountant' },
+    { big: 'IRS', small: 'directory listed' },
+    { big: 'Notary', small: 'commissioned in Indiana' },
+];
 ---
 <section class="hero photo">
     <Image src={team} alt="" widths={[640, 1024, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="wrap">
+    <div class="wrap content">
+        <p class="pill">Taxes · Immigration forms · Notary · Indianapolis</p>
         <h1>Stephen Bammy LLC</h1>
         <p class="tag">…you first</p>
         <p class="intro">
-            Explore our comprehensive range of services designed to meet your needs and exceed your
-            expectations. With a team of licensed professionals dedicated to your success, you can
-            trust us to deliver exceptional results with integrity and efficiency.
+            Tax preparation, immigration form help and notary services from a Chartered Accountant
+            with more than 25 years of experience.
         </p>
         <div class="buttons">
-            <a class="btn" href="/services/">Explore</a>
-            <a class="btn outline" href="tel:+13177486889">Call us today</a>
+            <a class="btn" href="/contact/">Book an appointment →</a>
+            <a class="btn outline" href="/services/">Explore services</a>
         </div>
+        <ul class="proof">
+            {proof.map((item) => (
+                <li><b>{item.big}</b>{item.small}</li>
+            ))}
+        </ul>
     </div>
 </section>
 
 <style>
     .hero {
-        --tint: #1a1414;
         display: grid;
         align-items: center;
-        min-height: min(100svh, 1102px);
-        padding-block: 130px 50px;
+        min-height: min(100svh, 1000px);
+        padding-block: 140px 70px;
         text-align: center;
         color: #fff;
+        overflow: hidden;
+        text-shadow: 0 2px 14px rgb(0 0 0 / 0.6);
     }
     .hero > img { object-position: 50% 30%; }
-    h1 { font: 500 52px/1.3 Georgia, Gelasio, serif; color: var(--gold); }
-    .tag { font: 400 52px/1.3 Cookie, cursive; letter-spacing: 5px; color: var(--blue); }
-    .intro { width: min(570px, 100% - 20px); margin: 15px auto 25px; }
-    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-    .outline { background: transparent; box-shadow: inset 0 0 0 2px #fff; color: #fff; }
-    .outline:hover { background: #fff; color: var(--dark); }
+
+    /* Darker at the top (menu) and bottom (proof row), lighter in the middle */
+    .hero::before {
+        background: linear-gradient(180deg, rgb(10 8 6 / 0.55), rgb(10 8 6 / 0.3) 45%, rgb(10 8 6 / 0.7));
+        opacity: 1;
+    }
+
+    .pill {
+        display: inline-block;
+        padding: 7px 16px;
+        border-radius: 99px;
+        background: rgb(255 255 255 / 0.14);
+        font: 500 14px Poppins, sans-serif;
+    }
+    h1 {
+        margin-top: 26px;
+        font: 600 clamp(36px, 4.5vw, 64px)/1.1 Playfair, Georgia, serif;
+        color: var(--gold);
+    }
+    .tag { margin: 4px 0 26px; font: 400 clamp(40px, 4vw, 58px)/1 Cookie, cursive; color: #fff; }
+    .intro { width: min(600px, 100%); margin: 0 auto 38px; font-size: 20px; color: #f2f2f2; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .outline { background: transparent; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7); color: #fff; }
+    .outline:hover { background: #fff; color: var(--ink); }
+
+    .proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 44px; margin-top: 56px; font-size: 15px; color: #ddd; }
+    .proof b { display: block; font: 600 28px/1.3 Poppins, sans-serif; color: #fff; }
+
+    /* Page-load animation: the photo eases out of a slight zoom, and each line fades up in turn.
+       Skipped for people who turned on "reduce motion" in their device settings. */
+    @media (prefers-reduced-motion: no-preference) {
+        .hero > img { animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .content > * { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .content > :nth-child(2) { animation-delay: 0.12s; }
+        .content > :nth-child(3) { animation-delay: 0.24s; }
+        .content > :nth-child(4) { animation-delay: 0.36s; }
+        .content > :nth-child(5) { animation-delay: 0.48s; }
+        .content > :nth-child(6) { animation-delay: 0.6s; }
+    }
+    @keyframes settle { from { transform: scale(1.08); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
     @media (max-width: 767px) {
-        h1, .tag { font-size: 34px; }
+        .hero { padding-block: 120px 50px; }
+        .pill { font-size: 12px; }
+        .intro { font-size: 17px; }
+        .proof { gap: 20px 28px; }
+        .proof b { font-size: 22px; }
     }
 </style>
