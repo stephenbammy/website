@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import building from '../assets/building.jpg';
 import team from '../assets/team.jpg';
-import signature from '../assets/signature.png';
 
 const points = [
     'Learn from customer feedback',
@@ -39,7 +38,7 @@ const points = [
                 ))}
             </ul>
             <div class="founder">
-                <Image src={signature} alt="" width={206} />
+                <p class="signature" aria-hidden="true">Stephen</p>
                 <div>
                     <h3>Stephen Ayorinde</h3>
                     <p>– Founder of Stephen Bammy LLC</p>
@@ -64,7 +63,7 @@ const points = [
     .ticks svg { flex: none; width: 12px; color: var(--gold); }
 
     .founder { display: grid; grid-template-columns: 230px 1fr; align-items: center; margin-top: 26px; }
-    .founder img { width: 103px; margin-left: 63px; }
+    .founder .signature { margin: 0 0 0 63px; font: 400 44px/1.2 Cookie, cursive; color: var(--dark); }
     .founder div { padding: 8px 0 8px 50px; border-left: 1px solid #f0f0f0; }
     .founder h3 { font: 500 20px/1.2 Poppins, sans-serif; color: var(--dark); }
     .founder p { margin-top: 4px; font-size: 14px; }
@@ -89,7 +88,7 @@ const points = [
         .copy { padding: 0 10px; }
         .ticks { grid-template-columns: 1fr; }
         .founder { grid-template-columns: 1fr; gap: 16px; }
-        .founder img { margin-left: 0; }
+        .founder .signature { margin-left: 0; }
         .founder div { padding: 0; border: 0; }
         .collage { height: auto; aspect-ratio: 355 / 374; }
         .front { border-width: 12px; }
