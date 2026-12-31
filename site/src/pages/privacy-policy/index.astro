@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+---
+<BaseLayout
+    title="Privacy Policy"
+    description="What information the Stephen Bammy LLC website collects, how we use it and how to contact us about it."
+>
+    <PageBanner title="Privacy Policy" />
+
+    <article>
+        <p>Last updated: December 30, 2026</p>
+        <p>
+            This policy explains what happens to your information when you visit stephenbammy.com or
+            contact us through it. It covers this website only. It does not cover the tax,
+            immigration or notary documents you give us as a client.
+        </p>
+
+        <h2>What we collect</h2>
+        <p>
+            You can read this website without telling us who you are. If you call or email us, we
+            receive what you choose to share, such as your name, phone number, email address and
+            message.
+        </p>
+        <p>
+            Like most websites, ours runs on a hosting service that may process technical
+            information, such as your IP address and browser type, to deliver the pages and keep the
+            site secure.
+        </p>
+
+        <h2>How we use it</h2>
+        <p>
+            We use your contact details to answer you, set up appointments and provide the services
+            you ask for. We do not sell your information or use it for advertising.
+        </p>
+
+        <h2>Who we share it with</h2>
+        <p>
+            We share information only with the companies that help us run our website, phone and
+            email, or when the law requires it.
+        </p>
+
+        <h2>How long we keep it</h2>
+        <p>
+            If you contact us but do not become a client, we delete your messages within one year.
+            If you become a client, we keep your records for as long as the law and our work for you
+            require.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>We do not use advertising or tracking cookies on this website.</p>
+
+        <h2>Google Maps and other websites</h2>
+        <p>
+            Our <a href="/contact/">contact page</a> shows a map from Google. When the map loads,
+            Google receives your IP address and may use cookies under its own{' '}
+            <a href="https://policies.google.com/privacy">privacy policy</a>. We also link to other
+            websites, such as IRS.gov and Google. Their own policies apply once you leave our site.
+        </p>
+
+        <h2>Please keep sensitive details out of email</h2>
+        <p>
+            Do not email us Social Security numbers, bank details or tax documents. Call us at{' '}
+            <a href="tel:+13177486889">(317) 748-6889</a> and we will tell you how to share them
+            safely.
+        </p>
+
+        <h2>Children</h2>
+        <p>This website is not meant for children under 13, and we do not knowingly collect their information through it.</p>
+
+        <h2>Your choices</h2>
+        <p>
+            You can ask us what information we have from your messages, or ask us to correct or
+            delete it. We will do so unless the law requires us to keep it.
+        </p>
+
+        <h2>Changes to this policy</h2>
+        <p>If we change this policy, we will post the new version here and update the date at the top.</p>
+
+        <h2>Contact us</h2>
+        <p>
+            Send privacy questions to{' '}
+            <a href="mailto:support@stephenbammy.com">support@stephenbammy.com</a>, or write to
+            Stephen Bammy LLC, 650 N Girls School Road, Suite B30, Indianapolis, Indiana 46214.
+        </p>
+    </article>
+</BaseLayout>
+
+<style>
+    article { width: min(760px, 100% - 20px); margin-inline: auto; padding-block: 90px 110px; }
+    h2 { margin: 38px 0 10px; font: 500 22px/1.3 Poppins, sans-serif; color: var(--dark); }
+    p + p { margin-top: 12px; }
+    a { text-decoration: underline; color: var(--dark); overflow-wrap: anywhere; }
+    a:hover { color: var(--gold-dark); }
+
+    @media (max-width: 767px) {
+        article { padding-block: 60px 70px; }
+        h2 { font-size: 20px; }
+    }
+</style>

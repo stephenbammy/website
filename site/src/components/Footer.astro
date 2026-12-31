@@ -52,8 +52,10 @@ const officeMap =
             </div>
         </div>
 
-        {/* Add the Privacy Policy link here once that page exists */}
-        <p class="copyright">&copy; {year} Stephen Bammy LLC. All rights reserved.</p>
+        <div class="copyright">
+            <p>&copy; {year} Stephen Bammy LLC. All rights reserved.</p>
+            <a href="/privacy-policy/">Privacy Policy</a>
+        </div>
     </div>
 </footer>
 
@@ -79,7 +81,8 @@ const officeMap =
     .about h2 { margin-bottom: 16px; font-size: 20px; font-weight: 400; }
     .about li { margin-bottom: 6px; }
 
-    .copyright { padding: 20px 10px; border-top: 1px solid #2a2a2a; font-size: 14px; text-align: center; }
+    .copyright { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; padding: 20px 10px; border-top: 1px solid #2a2a2a; font-size: 14px; text-align: center; }
+    .copyright a { text-decoration: underline; }
 
     @media (max-width: 1000px) {
         .contact { grid-template-columns: 1fr; justify-content: start; padding-block: 40px; }
