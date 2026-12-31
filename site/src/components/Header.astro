@@ -82,8 +82,8 @@ function isCurrent(href: string) {
         font: 500 15px/1.2 Poppins, sans-serif;
         transition: background-color 0.2s, color 0.2s;
     }
-    nav a:hover { background: rgb(255 255 255 / 0.15); }
-    nav a[aria-current='page'] { background: #fff; color: var(--ink); }
+    nav a:hover { background: rgb(255 255 255 / 0.15); color: var(--gold); }
+    nav a[aria-current='page'] { background: var(--orange); color: var(--ink); }
 
     /* The phone number: an outlined white pill, pushed to the right edge */
     .phone {
@@ -99,7 +99,7 @@ function isCurrent(href: string) {
         white-space: nowrap;
         transition: background-color 0.2s, color 0.2s;
     }
-    .phone:hover { background: #fff; color: var(--ink); }
+    .phone:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
     .phone svg { font-size: 15px; }
     .menu { display: none; }
 
