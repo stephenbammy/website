@@ -15,7 +15,7 @@ const currentPath = Astro.url.pathname;
         <a href="/">
             <img src={logo.src} alt="Stephen Bammy LLC" width="222" height="48" />
         </a>
-        <nav aria-label="Main">
+        <nav id="main-menu" aria-label="Main">
             <ul>
                 {links.map((link) => (
                     <li>
@@ -28,8 +28,32 @@ const currentPath = Astro.url.pathname;
             <svg aria-hidden="true" fill="currentColor" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>
             <span>(317) 748-6889</span>
         </a>
+        <button class="menu" type="button" aria-label="Menu" aria-controls="main-menu" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
     </div>
 </header>
+
+<script>
+    const button = document.querySelector<HTMLButtonElement>('.menu')!;
+    const navbar = document.querySelector('.navbar')!;
+
+    function setMenu(open: boolean) {
+        button.setAttribute('aria-expanded', String(open));
+    }
+
+    button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+
+    // Close the menu with Escape, or by tapping anywhere outside the header
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
+        setMenu(false);
+        button.focus();
+    });
+    document.addEventListener('click', (event) => {
+        if (!navbar.contains(event.target as Node)) setMenu(false);
+    });
+</script>
 
 <style>
     header { position: absolute; inset: 0 0 auto; z-index: 20; padding-top: 20px; color: #fff; font-weight: 400; }
@@ -59,12 +83,20 @@ const currentPath = Astro.url.pathname;
         white-space: nowrap;
     }
     .phone svg { color: var(--gold); font-size: 15px; }
+    .menu { display: none; }
 
     @media (max-width: 767px) {
         header { padding-top: 10px; }
-        .navbar { gap: 16px; padding-inline: 14px; }
-        .phone { padding-left: 16px; }
+        .navbar { position: relative; gap: 8px; padding-inline: 14px 6px; }
+        .phone { margin-left: auto; padding: 12px; border: 0; }
         .phone span { display: none; }
         .phone svg { font-size: 20px; }
+
+        .menu { display: block; padding: 10px; border: 0; background: none; color: #fff; font-size: 26px; cursor: pointer; }
+        nav { display: none; position: absolute; inset: calc(100% + 8px) 0 auto; background: var(--dark); border-radius: 8px; }
+        .navbar:has(.menu[aria-expanded='true']) nav { display: block; }
+        ul { flex-direction: column; gap: 0; padding: 8px 20px; }
+        li + li { border-top: 1px solid rgb(255 255 255 / 0.15); }
+        nav a { padding-block: 14px; font-size: 16px; }
     }
 </style>
