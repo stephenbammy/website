@@ -1,80 +1,135 @@
 ---
 import { Image } from 'astro:assets';
-import desk from '../assets/desk.jpg';
-import taxes from '../assets/taxes.jpg';
-import immigration from '../assets/immigration.jpg';
+import stephenWorking from '../assets/stephen-working.jpg';
+import laptopChart from '../assets/laptop-chart.jpg';
 import notary from '../assets/notary.jpg';
+import immigration from '../assets/immigration.jpg';
 
+// size: "tall" fills two rows, "wide" fills two columns, "" is a normal tile
 const services = [
-    {
-        name: 'Personal and Business Taxes',
-        photo: taxes,
-        alt: 'Going over tax paperwork with a client',
-        points: ['File with a Licensed Tax Professional', 'Audit and Tax Notice Support', 'Tax Refund Status'],
-    },
-    {
-        name: 'Non-Legal Immigration Assistance',
-        photo: immigration,
-        alt: 'Shaking hands with a client across the desk',
-        points: ['Transcription of Immigrant Information', 'Immigration Form Assistance', 'Translation for Immigrants'],
-    },
-    {
-        name: 'Notary Services',
-        photo: notary,
-        alt: 'Reviewing a document with a client',
-        points: ['Identity Screening for Signers', 'Property Deeds for Clients', 'Divorce Decrees for Clients'],
-    },
+    { size: 'tall', label: 'Most requested', name: 'Personal taxes', href: '/services/personal-taxes/', photo: stephenWorking, focus: '50% 30%',
+      text: 'Returns, credits, refunds and help answering IRS letters.' },
+    { size: '', label: 'Small business', name: 'Business taxes', href: '/services/business-taxes/', photo: laptopChart, focus: '50% 50%',
+      text: 'Tax returns, tax planning and IRS notice support.' },
+    { size: '', label: 'In the office', name: 'Notary', href: '/services/notary/', photo: notary, focus: '30% 50%',
+      text: 'Property deeds, wills and powers of attorney.' },
+    { size: 'wide', label: 'Non-legal', name: 'Immigration forms', href: '/services/non-legal-immigration/', photo: immigration, focus: '50% 40%',
+      text: 'Form help, translation and transcription. We are not a law firm and do not give legal advice.' },
 ];
 ---
 <section>
-    <div class="band photo">
-        <Image src={desk} alt="" widths={[640, 1024, 1600]} sizes="100vw" />
+    <div class="wrap">
+        <div class="head reveal">
+            <div>
+                <p class="label">What we do</p>
+                <h2>All under one roof.</h2>
+            </div>
+            <p>Pick a service to see what’s included and how we can help.</p>
+        </div>
+
+        <ul class="bento reveal-group">
+            {services.map((service) => (
+                <li class={service.size}>
+                    <a href={service.href}>
+                        <Image src={service.photo} alt="" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 50vw" style={`object-position: ${service.focus}`} />
+                        <span class="tag">{service.label}</span>
+                        <span class="go" aria-hidden="true">↗</span>
+                        <h3>{service.name}</h3>
+                        <p>{service.text}</p>
+                    </a>
+                </li>
+            ))}
+        </ul>
     </div>
-    <p class="kicker">Our Services</p>
-    <h2 class="title">Let’s See Our Latest Services</h2>
-    <p class="lead">
-        Explore our range of services tailored to your needs. From tax preparation to immigration
-        assistance and notary services.
-    </p>
-    <ul class="wrap cards">
-        {services.map((service) => (
-            <li>
-                <Image src={service.photo} alt={service.alt} width={680} height={450} />
-                <h3>{service.name}</h3>
-                <ul>
-                    {service.points.map((point) => <li>{point}</li>)}
-                </ul>
-            </li>
-        ))}
-    </ul>
-    <a class="btn" href="/services/">View all services</a>
 </section>
 
 <style>
-    section { position: relative; padding-block: 108px 110px; text-align: center; color: #fff; }
-    .band { --tint: #1e1e1e; position: absolute; inset: 0 0 auto; z-index: -1; height: 580px; }
-    .kicker { color: var(--gold); }
-    .title { margin: 13px 0 16px; color: #fff; }
-    .lead { width: min(547px, 100% - 60px); margin: 0 auto 41px; }
+    section { padding-block: 110px; }
 
-    .cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-        padding: 30px 30px 40px;
-        background: #fff;
-        border-radius: 8px;
-        box-shadow: 0 0 22px rgb(35 25 1 / 0.09);
-        color: var(--grey);
+    /* Section heading: label + title on the left, short intro on the right */
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 60px; margin-bottom: 48px; }
+    .head > p { max-width: 380px; font-size: 17px; color: var(--muted); }
+    .label {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 99px;
+        background: var(--orange);
+        font: 500 14px Poppins, sans-serif;
+        color: var(--ink);
     }
-    .cards img { width: 100%; border-radius: 8px; transition: transform 0.4s; }
-    .cards > li:hover img { transform: translateY(-4px); }
-    .btn { margin-top: 44px; }
-    h3 { margin: 22px 0 14px; font: 500 20px/1.2 Poppins, sans-serif; color: var(--dark); }
+    h2 { margin-top: 16px; font: 600 clamp(32px, 4vw, 48px)/1.15 Poppins, sans-serif; color: var(--ink); }
 
+    /* The bento grid: one tall tile on the left, two small tiles, one wide tile under them */
+    .bento { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 290px 290px; gap: 20px; }
+    .tall { grid-row: span 2; }
+    .wide { grid-column: span 2; }
+
+    /* Each tile: a photo, darkened at the bottom so the white text is readable */
+    .bento a {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+        padding: 30px;
+        border-radius: 28px;
+        overflow: hidden;
+        color: #fff;
+    }
+    .bento img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .bento a::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(180deg, rgb(12 9 6 / 0) 25%, rgb(12 9 6 / 0.6) 55%, rgb(12 9 6 / 0.92));
+    }
+    .tag {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+        padding: 6px 14px;
+        border-radius: 99px;
+        background: rgb(12 9 6 / 0.55);
+        backdrop-filter: blur(8px);
+        font: 500 13px Poppins, sans-serif;
+        color: #fff;
+    }
+    .go {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--ink);
+        font-size: 19px;
+        transition: transform 0.3s, background-color 0.3s;
+    }
+    h3 { font: 600 26px/1.2 Poppins, sans-serif; color: var(--gold); }
+    .tall h3 { font-size: 36px; }
+    .wide h3 { font-size: 30px; }
+    .bento p { max-width: 380px; margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: #eee; }
+
+    /* Hover: the photo zooms in slightly and the arrow turns */
+    .bento a:hover img { transform: scale(1.05); }
+    .bento a:hover .go { transform: rotate(45deg); background: var(--gold); }
+
+    /* Tablets: two columns */
+    @media (max-width: 1000px) {
+        .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 280px; }
+        .tall { grid-row: span 1; grid-column: span 2; }
+    }
+
+    /* Phones: one tile per row */
     @media (max-width: 767px) {
-        section { padding-block: 80px 70px; }
-        .cards { grid-template-columns: 1fr; gap: 34px; padding: 20px 20px 30px; }
-        h3 { font-size: 18px; }
+        section { padding-block: 80px; }
+        .bento { grid-template-columns: 1fr; grid-auto-rows: 300px; }
+        .tall, .wide { grid-column: span 1; }
+        .tall h3, .wide h3 { font-size: 28px; }
     }
 </style>
