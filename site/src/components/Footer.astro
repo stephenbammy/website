@@ -2,10 +2,26 @@
 import logo from '../assets/logo-horizontal-white.svg';
 
 const year = new Date().getFullYear();
-const services = [
-    'Personal and Business Taxes',
-    'Non-Legal Immigration Assistance',
-    'Notary Services',
+const columns = [
+    {
+        title: 'Quick Links',
+        links: [
+            { href: '/about/', label: 'About Us' },
+            { href: '/services/', label: 'Services' },
+            { href: '/contact/', label: 'Contact' },
+            { href: '/resources/', label: 'Resources' },
+            { href: '/services/#faq', label: 'FAQ' },
+        ],
+    },
+    {
+        title: 'Our Services',
+        links: [
+            { href: '/services/personal-taxes/', label: 'Personal Taxes' },
+            { href: '/services/business-taxes/', label: 'Business Taxes' },
+            { href: '/services/non-legal-immigration/', label: 'Non-Legal Immigration Assistance' },
+            { href: '/services/notary/', label: 'Notary' },
+        ],
+    },
 ];
 const officeMap =
     'https://www.google.com/maps/search/?api=1&query=650+N+Girls+School+Road+Suite+B30+Indianapolis+IN+46214';
@@ -44,12 +60,14 @@ const officeMap =
                     hassle-free path to prosperity. Join hands with us today.
                 </p>
             </div>
-            <div>
-                <h2>Our Services</h2>
-                <ul>
-                    {services.map((service) => <li>{service}</li>)}
-                </ul>
-            </div>
+            {columns.map((column) => (
+                <nav aria-label={column.title}>
+                    <h2>{column.title}</h2>
+                    <ul>
+                        {column.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+                    </ul>
+                </nav>
+            ))}
         </div>
 
         <div class="copyright">
@@ -78,8 +96,8 @@ const officeMap =
 
     .about { display: flex; justify-content: space-between; gap: 40px; padding: 56px 10px; }
     .about p { max-width: 420px; margin-top: 18px; }
-    .about h2 { margin-bottom: 16px; font-size: 20px; font-weight: 400; }
-    .about li { margin-bottom: 6px; }
+    .about h2 { margin-bottom: 16px; font-size: 20px; font-weight: 400; white-space: nowrap; }
+    .about li a { display: inline-block; padding-block: 4px; }
 
     .copyright { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; padding: 20px 10px; border-top: 1px solid #2a2a2a; font-size: 14px; text-align: center; }
     .copyright a { text-decoration: underline; }
