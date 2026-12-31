@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageBanner from '../../../components/PageBanner.astro';
+import Consultation from '../../../components/Consultation.astro';
+import portrait from '../../../assets/stephen-portrait.jpg';
+import atDesk from '../../../assets/stephen-at-desk.jpg';
+import casual from '../../../assets/stephen-casual.jpg';
+import working from '../../../assets/stephen-working.jpg';
+import office from '../../../assets/team-stephen.jpg';
+
+const rows = [
+    {
+        photo: portrait,
+        alt: 'Stephen Ayorinde in a suit and tie at an event',
+        signed: true,
+        blocks: [
+            {
+                title: 'About Me',
+                text: [
+                    'Bamidele Stephen Ayorinde is a seasoned tax professional and consultant with over 25 years of experience spanning tax planning, tax accounting, compliance, and audit processes. He contributed to the development of the Accelerated Tax Revenue Generation Program for State Governments in Nigeria. Additionally, he collaborated with leading online payment platforms such as Interswitch and E-tranzact to deliver tax process automation solutions for Kogi, Delta, Akwa-Ibom, Oyo, Ogun, and FCT Abuja.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: atDesk,
+        alt: 'Stephen Ayorinde welcoming a visitor at his desk',
+        blocks: [
+            {
+                title: 'Expertise in Tax Management: A Proven Track Record',
+                text: [
+                    'He has held several tax management roles in both public and private organisations, with his most recent position as a Tax Accountant at MTN Nigeria Communications before moving to the United States.',
+                ],
+            },
+        ],
+        points: ['Diverse Industry Leadership', 'Appointed Notary Public', 'Learn From Customer Feedback'],
+    },
+    {
+        photo: casual,
+        alt: 'Stephen Ayorinde wearing sunglasses',
+        blocks: [
+            {
+                title: 'Educational Background',
+                text: [
+                    'Bamidele has gained substantial expertise through both education and work experience. He holds diplomas and degrees in Banking and Finance, Applied Accounting, US Income Tax and Paralegal Studies from institutions in Nigeria, the UK, and the USA, and is a PricewaterhouseCoopers Tax Academy alumnus.',
+                ],
+            },
+            {
+                title: 'Personal Achievement',
+                text: [
+                    'He holds the title of Fellow with the Institute of Chartered Accountants of Nigeria (FCA), is an Associate of the Chartered Institute of Taxation of Nigeria (ACTI), and is an alumnus of the Association of Chartered Certified Accountants (ACCA) in the UK. Additionally, he is an Associate member of the Association of Fraud Examiners (ACFE) in the USA and a Certified Tax Preparer licensed by the National Association of Certified Public Bookkeepers (NACPB), USA.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: working,
+        alt: 'Stephen Ayorinde working at his computer',
+        blocks: [
+            {
+                title: 'Leading Tax Consultant and IRS Approved Preparer',
+                text: [
+                    'He is currently the Lead Consultant with Confluence Tax Services, Indiana, USA.',
+                    'Bamidele is on the directory of approved tax preparers in the United States of America as published by the Internal Revenue Service, USA.',
+                ],
+            },
+            {
+                title: 'Notary Public by Indiana Governor',
+                text: [
+                    'In 2022, he was appointed by the Governor of Indiana as a Notary Public, authorized to serve Marion County as well as the State of Indiana, United States of America.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: office,
+        alt: 'Stephen Ayorinde sitting in his office chair',
+        blocks: [
+            {
+                title: 'Qualified Immigration Forms Specialist',
+                text: [
+                    'Through his membership and ongoing professional development with the United States National Notary Association and the Latin American Immigration Association, Bamidele has become a qualified Immigration Forms Specialist. He has since provided non-legal immigration services, assisting numerous families with completing immigration forms, organizing supporting documents, and offering additional non-legal immigration support. Committed to excellence in this field, Bamidele earned an Associate Degree in Paralegal Studies from Ashworth College in Georgia and is currently pursuing his Juris Doctor (J.D.) at Purdue University. He is also a member of the Indiana State Bar Association.',
+                ],
+            },
+        ],
+    },
+];
+---
+<BaseLayout
+    title="Profile"
+    description="Meet Bamidele Stephen Ayorinde, founder of Stephen Bammy LLC, a tax professional with over 25 years of experience."
+>
+    <PageBanner title="Profile" />
+
+    <section class="profile">
+        <div class="wrap">
+            {rows.map((row) => (
+                <article>
+                    <Image src={row.photo} alt={row.alt} />
+                    <div>
+                        {row.blocks.map((block) => (
+                            <>
+                                <h2 class="title">{block.title}</h2>
+                                {block.text.map((paragraph) => <p>{paragraph}</p>)}
+                            </>
+                        ))}
+                        {row.signed && (
+                            <div class="signed">
+                                <span aria-hidden="true">Stephen</span>
+                                <strong>Stephen Ayorinde</strong>
+                                <small>Founder of Stephen Bammy LLC</small>
+                            </div>
+                        )}
+                        {row.points && (
+                            <ul>
+                                {row.points.map((point) => <li>{point}</li>)}
+                            </ul>
+                        )}
+                    </div>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <Consultation />
+</BaseLayout>
+
+<style>
+    .profile { padding-block: 110px; }
+    .wrap { display: grid; gap: 90px; }
+
+    article { display: grid; grid-template-columns: 420px 1fr; gap: 70px; align-items: center; }
+    article:nth-child(odd) { grid-template-columns: 1fr 420px; }
+    article:nth-child(odd) img { order: 1; }
+    img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 8px; }
+
+    .title { margin-bottom: 14px; }
+    p + p { margin-top: 12px; }
+    p + .title { margin-top: 32px; }
+
+    .signed { display: grid; margin-top: 24px; }
+    .signed span { font: 400 48px/1 'Cookie', cursive; color: var(--dark); }
+    .signed strong { margin-top: 8px; font: 600 18px/1.4 'Poppins', sans-serif; color: var(--dark); }
+    .signed small { font-size: 15px; }
+
+    ul { display: grid; gap: 12px; margin-top: 24px; }
+    li { padding: 14px 20px; background: #f9f9f9; border-left: 4px solid var(--gold); border-radius: 4px; color: var(--dark); }
+
+    @media (max-width: 1000px) {
+        .wrap { gap: 70px; }
+        article,
+        article:nth-child(odd) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+        article:nth-child(odd) img { order: 0; }
+        img { max-width: 420px; }
+    }
+
+    @media (max-width: 767px) {
+        .profile { padding-block: 70px; }
+    }
+</style>
