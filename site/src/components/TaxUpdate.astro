@@ -1,0 +1,82 @@
+---
+// Yearly tax article. Each year's page passes in its own amounts and sources.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from './PageBanner.astro';
+import Consultation from './Consultation.astro';
+
+const { year, photo, alt, deductions, childCredit, sources } = Astro.props;
+const title = `${year} Tax Updates`;
+---
+<BaseLayout
+    title={title}
+    description={`The ${year} standard deduction amounts, tax credits and filing tips from Stephen Bammy LLC.`}
+>
+    <PageBanner title={title} parent={{ href: '/resources/', label: 'Resources' }} />
+
+    <article>
+        <Image src={photo} alt={alt} />
+
+        <h2 class="title">Standard Deduction Increase</h2>
+        <p>The IRS has raised the standard deduction for {year}, providing taxpayers with higher deductions for their filing:</p>
+        <ul class="amounts">
+            {deductions.map((item) => (
+                <li>
+                    <span>{item.status}</span>
+                    <strong>{item.amount}</strong>
+                    <small>up from {item.before} in {year - 1}</small>
+                </li>
+            ))}
+        </ul>
+        <p>This adjustment aims to account for inflation and can reduce taxable income for many taxpayers.</p>
+
+        <h2 class="title">Expanded Tax Credits</h2>
+        <p><strong>Child Tax Credit (CTC):</strong> Families with eligible dependents under 17 can claim up to {childCredit} per child for the {year} tax year.</p>
+        <p><strong>Earned Income Tax Credit (EITC):</strong> The income limits for claiming the EITC have increased slightly, allowing more low- and moderate-income workers to qualify.</p>
+
+        <h2 class="title">Key Tips For {year} Filings</h2>
+        <ul class="tips">
+            <li>Organize your financial records early, including W-2s, 1099s, and deduction receipts.</li>
+            <li>Explore deductions for education, retirement contributions, and medical expenses.</li>
+            <li>File your tax early for faster refunds</li>
+        </ul>
+
+        <div class="sources">
+            <h3>From the IRS</h3>
+            <ul>
+                {sources.map((source) => <li><a href={source.href}>{source.label}</a></li>)}
+            </ul>
+        </div>
+    </article>
+
+    <Consultation />
+</BaseLayout>
+
+<style>
+    article { width: min(800px, 100% - 20px); margin-inline: auto; padding-block: 90px 110px; }
+    img { width: 100%; aspect-ratio: 2; object-fit: cover; border-radius: 8px; }
+    .title { margin: 48px 0 14px; }
+    p + p { margin-top: 12px; }
+    p strong { font-weight: 500; color: var(--dark); }
+
+    .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-block: 24px; }
+    .amounts li { display: grid; gap: 4px; padding: 22px 24px; background: #f9f9f9; border-top: 4px solid var(--gold); border-radius: 6px; }
+    .amounts span { color: var(--dark); }
+    .amounts strong { font: 600 28px/1.3 Poppins, sans-serif; color: var(--dark); }
+    .amounts small { font-size: 14px; }
+
+    .tips { display: grid; gap: 12px; }
+    .tips li { padding: 14px 20px; background: #f9f9f9; border-left: 4px solid var(--gold); border-radius: 4px; color: var(--dark); }
+
+    .sources { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e6e6e6; }
+    h3 { margin-bottom: 8px; font: 500 18px/1.3 Poppins, sans-serif; color: var(--dark); }
+    .sources a { text-decoration: underline; color: var(--dark); }
+    .sources a:hover { color: var(--gold-dark); }
+    .sources li + li { margin-top: 8px; }
+
+    @media (max-width: 767px) {
+        article { padding-block: 60px 70px; }
+        img { aspect-ratio: 3 / 2; }
+        .amounts { grid-template-columns: 1fr; gap: 14px; }
+    }
+</style>
