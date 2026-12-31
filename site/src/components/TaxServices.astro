@@ -1,0 +1,60 @@
+---
+// Shared by the Personal Taxes and Business Taxes pages
+import PhotoRows from './PhotoRows.astro';
+import taxes from '../assets/taxes.jpg';
+import working from '../assets/stephen-working.jpg';
+import laptop from '../assets/laptop-chart.jpg';
+import handshake from '../assets/handshake.jpg';
+
+const rows = [
+    {
+        photo: taxes,
+        alt: 'Going over tax paperwork with a client',
+        blocks: [
+            {
+                title: 'File with a Licensed Tax Professional',
+                text: [
+                    'Make an appointment at an office near you and sit down with a licensed tax professional who will meticulously prepare your tax return. Whether you prefer to meet in person or drop off your documents at a convenient location, our dedicated team ensures accuracy and efficiency. Review, approve, and sign your completed return virtually for added convenience and peace of mind.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: working,
+        alt: 'Stephen Ayorinde working at his computer',
+        blocks: [
+            {
+                title: 'Audit & Tax Notice Support',
+                text: [
+                    'Received any tax query from the IRS? From simple inquiries to complex tax audits, our experienced tax preparers are here to assist you every step of the way. Whether you prefer in-person consultations or virtual meetings, our comprehensive tax resolution services are tailored to your needs. Trust us to navigate through IRS notices and provide expert guidance to resolve any issues promptly and effectively.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: laptop,
+        alt: 'Two people looking at charts on a laptop',
+        blocks: [
+            {
+                title: 'Tax Refund Status',
+                text: [
+                    'Curious about the status of your tax refund? The IRS typically sends most refunds within three weeks of when you file your taxes. If you’re eager to know where your refund stands right now, our team is here to help you track it down. With our expertise and assistance, you can stay informed and anticipate the arrival of your refund with confidence.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: handshake,
+        alt: 'Two people shaking hands across a desk',
+        blocks: [
+            {
+                title: 'Tax Planning Advisory',
+                text: [
+                    'Looking for strategies to lower your tax liability and maximize your refund? Our licensed tax professionals offer personalized tax planning advisory services to meet your financial goals. Whether you’re a business owner or an individual taxpayer, we’ll analyze your unique situation and provide tailored recommendations to optimize your tax savings. Schedule a consultation with us today and take control of your financial future.',
+                ],
+            },
+        ],
+    },
+];
+---
+<PhotoRows rows={rows} ratio="4 / 3" />
