@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import meeting from '../assets/taxes.jpg';
+---
+<section>
+    <div class="wrap">
+        <div class="copy reveal">
+            <p class="kicker">Welcome to Stephen Bammy LLC</p>
+            <h2>Paperwork is easier with someone beside you.</h2>
+            <p>
+                We are a tax, immigration forms and notary office in Indianapolis. People come to us
+                to file their tax returns, get non-legal help with immigration forms and have
+                documents notarized, with a real person across the desk to answer their questions.
+            </p>
+            <a class="btn" href="/about/">More about us →</a>
+        </div>
+        <div class="photo-box reveal">
+            <Image src={meeting} alt="Stephen going over paperwork with a client at his desk" widths={[480, 900]} sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+    </div>
+</section>
+
+<style>
+    section { padding-block: 110px 0; }
+
+    /* Text on the left, photo on the right */
+    .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    h2 { margin: 16px 0 20px; text-wrap: balance; font: 500 clamp(30px, 3.6vw, 44px)/1.2 Poppins, sans-serif; color: var(--ink); }
+    .copy > p:not(.kicker) { margin-bottom: 32px; font-size: 17px; }
+    .photo-box img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 30% 50%; border-radius: 32px; }
+
+    /* Tablets and phones: one column */
+    @media (max-width: 900px) {
+        .wrap { grid-template-columns: 1fr; gap: 44px; }
+    }
+    @media (max-width: 767px) {
+        section { padding-top: 80px; }
+    }
+</style>
