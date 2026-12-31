@@ -8,9 +8,8 @@
 
 /* Brand colors */
 :root {
-    --gold: #f2b545;        /* brand name, review button */
-    --orange: #e4ab42;      /* logo orange: main buttons and the hero name */
-    --orange-text: #B95E05; /* small orange text on white */
+    --gold: #e4ab42;        /* brand gold: labels, icons */
+    --orange: #e4ab42;      /* same gold: main buttons and the hero name */
     --ink: #111111;         /* headings */
     --body: #2E2E2E;        /* body text */
     --muted: #555555;       /* secondary text */
@@ -20,7 +19,7 @@
     --dark: var(--ink);
     --grey: var(--body);
     --black: var(--ink);
-    --gold-dark: #8a5a00;
+    --gold-dark: var(--ink);
     --blue: #0693e3;        /* focus outline only */
 }
 
@@ -43,7 +42,7 @@ body {
 
 /* Shared pieces used by many sections */
 .wrap { width: min(1140px, 100% - 20px); margin-inline: auto; }
-.kicker { font: 400 18px/1.2 Poppins, sans-serif; color: var(--gold-dark); }
+.kicker { display: inline-block; padding: 6px 16px; border-radius: 99px; background: var(--orange); color: var(--ink); font: 500 14px/1.7 Poppins, sans-serif; }
 .title { font: 500 32px/1.2 Poppins, sans-serif; color: var(--dark); }
 
 .btn {
@@ -63,7 +62,6 @@ body {
 
 @media (max-width: 767px) {
     body { font-size: 14px; }
-    .kicker { font-size: 16px; }
     .title { font-size: 24px; }
 }
 
