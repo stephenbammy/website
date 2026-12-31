@@ -1,0 +1,60 @@
+---
+// The three steps from first call to done.
+// The phone number uses a non-breaking hyphen (‑) so it never splits across two lines.
+const steps = [
+    { title: 'Book or call', text: 'Pick a time that works for you, or call (317)\u00A0748‑6889.' },
+    { title: 'Bring your papers', text: 'Your ID, W-2s, 1099s and any letters you received from the IRS.' },
+    { title: 'We file, you relax', text: 'We prepare your return, go over it with you, and file it once you approve.' },
+];
+---
+<section>
+    <div class="wrap">
+        <div class="head reveal">
+            <div>
+                <p class="kicker">How it works</p>
+                <h2>Your taxes, done in three steps.</h2>
+            </div>
+            <a class="btn" href="/contact/">Book an appointment →</a>
+        </div>
+
+        <ol class="steps reveal-group">
+            {steps.map((step, i) => (
+                <li>
+                    <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                </li>
+            ))}
+        </ol>
+    </div>
+</section>
+
+<style>
+    /* A dark section, to break up the white ones around it */
+    section { padding-block: 110px; background: var(--ink); color: #cfcfcf; }
+
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 60px; margin-bottom: 60px; }
+    h2 { max-width: 620px; margin-top: 16px; font: 500 clamp(30px, 3.6vw, 44px)/1.2 Poppins, sans-serif; color: #fff; }
+    .btn:hover { background: #fff; color: var(--ink); }
+
+    /* Three columns, split by thin lines */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; list-style: none; border-top: 1px solid #333; }
+    .steps li { padding: 44px 40px 10px 0; }
+    .steps li + li { padding-left: 40px; border-left: 1px solid #333; }
+
+    /* Big gold numbers */
+    .number { font: 600 64px/1 Poppins, sans-serif; color: var(--gold); }
+    h3 { margin: 24px 0 10px; font: 600 24px/1.25 Poppins, sans-serif; color: #fff; }
+    .steps p { font-size: 16px; }
+
+    /* Phones and small tablets: one step per row, split by lines */
+    @media (max-width: 860px) {
+        .steps { grid-template-columns: 1fr; }
+        .steps li, .steps li + li { padding: 36px 0; border-left: 0; }
+        .steps li + li { border-top: 1px solid #333; }
+    }
+    @media (max-width: 767px) {
+        section { padding-block: 80px; }
+        .number { font-size: 52px; }
+    }
+</style>
