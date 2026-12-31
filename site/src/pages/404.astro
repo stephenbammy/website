@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+---
+<BaseLayout title="Page Not Found" description="We could not find that page on the Stephen Bammy LLC website.">
+    <PageBanner title="Page Not Found" />
+
+    <section>
+        <h2 class="title">We can’t find that page</h2>
+        <p>It may have moved, or the address may have a typo. Try our services, or contact us and we’ll help.</p>
+        <a class="btn" href="/services/">View all services</a>
+        <a class="contact" href="/contact/">Contact us</a>
+    </section>
+</BaseLayout>
+
+<style>
+    section { padding: 100px 20px 110px; text-align: center; }
+    p { max-width: 520px; margin: 14px auto 30px; }
+    .contact { display: block; width: fit-content; margin: 22px auto 0; text-decoration: underline; color: var(--dark); }
+    .contact:hover { color: var(--gold-dark); }
+
+    @media (max-width: 767px) {
+        section { padding-block: 70px; }
+    }
+</style>
