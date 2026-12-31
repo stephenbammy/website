@@ -8,8 +8,8 @@
 
 /* Brand colors */
 :root {
-    --gold: #D4A445;        /* brand name, review button */
-    --orange: #F2871D;      /* main buttons */
+    --gold: #f2b545;        /* brand name, review button */
+    --orange: #e4ab42;      /* logo orange: main buttons and the hero name */
     --orange-text: #B95E05; /* small orange text on white */
     --ink: #111111;         /* headings */
     --body: #2E2E2E;        /* body text */
