@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageBanner from '../../../components/PageBanner.astro';
+import PhotoRows from '../../../components/PhotoRows.astro';
 import Consultation from '../../../components/Consultation.astro';
 import portrait from '../../../assets/stephen-portrait.jpg';
 import atDesk from '../../../assets/stephen-at-desk.jpg';
@@ -93,69 +93,7 @@ const rows = [
 >
     <PageBanner title="Profile" />
 
-    <section class="profile">
-        <div class="wrap">
-            {rows.map((row) => (
-                <article>
-                    <Image src={row.photo} alt={row.alt} />
-                    <div>
-                        {row.blocks.map((block) => (
-                            <>
-                                <h2 class="title">{block.title}</h2>
-                                {block.text.map((paragraph) => <p>{paragraph}</p>)}
-                            </>
-                        ))}
-                        {row.signed && (
-                            <div class="signed">
-                                <span aria-hidden="true">Stephen</span>
-                                <strong>Stephen Ayorinde</strong>
-                                <small>Founder of Stephen Bammy LLC</small>
-                            </div>
-                        )}
-                        {row.points && (
-                            <ul>
-                                {row.points.map((point) => <li>{point}</li>)}
-                            </ul>
-                        )}
-                    </div>
-                </article>
-            ))}
-        </div>
-    </section>
+    <PhotoRows rows={rows} />
 
     <Consultation />
 </BaseLayout>
-
-<style>
-    .profile { padding-block: 110px; }
-    .wrap { display: grid; gap: 90px; }
-
-    article { display: grid; grid-template-columns: 420px 1fr; gap: 70px; align-items: center; }
-    article:nth-child(odd) { grid-template-columns: 1fr 420px; }
-    article:nth-child(odd) img { order: 1; }
-    img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 8px; }
-
-    .title { margin-bottom: 14px; }
-    p + p { margin-top: 12px; }
-    p + .title { margin-top: 32px; }
-
-    .signed { display: grid; margin-top: 24px; }
-    .signed span { font: 400 48px/1 'Cookie', cursive; color: var(--dark); }
-    .signed strong { margin-top: 8px; font: 600 18px/1.4 'Poppins', sans-serif; color: var(--dark); }
-    .signed small { font-size: 15px; }
-
-    ul { display: grid; gap: 12px; margin-top: 24px; }
-    li { padding: 14px 20px; background: #f9f9f9; border-left: 4px solid var(--gold); border-radius: 4px; color: var(--dark); }
-
-    @media (max-width: 1000px) {
-        .wrap { gap: 70px; }
-        article,
-        article:nth-child(odd) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-        article:nth-child(odd) img { order: 0; }
-        img { max-width: 420px; }
-    }
-
-    @media (max-width: 767px) {
-        .profile { padding-block: 70px; }
-    }
-</style>
