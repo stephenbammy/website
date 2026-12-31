@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageBanner from '../../../components/PageBanner.astro';
+import PhotoRows from '../../../components/PhotoRows.astro';
+import Consultation from '../../../components/Consultation.astro';
+import paperwork from '../../../assets/notary.jpg';
+import handshake from '../../../assets/handshake.jpg';
+
+const rows = [
+    {
+        photo: paperwork,
+        alt: 'Reviewing a document with a client',
+        blocks: [
+            {
+                title: 'Notary Services',
+                text: [
+                    'Our Notary Services go beyond the ordinary, ensuring the utmost integrity and authenticity in every document we handle. Serving as officials of public trust, we meticulously screen signers of important documents. Our process includes verifying their identity, assessing their willingness to sign without coercion, and ensuring their awareness of the document’s contents or transaction details.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: handshake,
+        alt: 'Two people shaking hands across a desk',
+        blocks: [
+            {
+                title: 'Enhanced Notarization Services',
+                text: [
+                    'In certain instances, we take the extra step of putting the signer under oath, where they declare under penalty of perjury that the information within the document is true and correct. Our commitment extends to notarizing a range of critical documents, including property deeds, wills, powers of attorney, and divorce decrees, providing you with the assurance of legal validity and authenticity.',
+                ],
+            },
+        ],
+    },
+];
+---
+<BaseLayout
+    title="Notary"
+    description="Notary public services in Indianapolis for property deeds, wills, powers of attorney and other important documents."
+>
+    <PageBanner title="Notary" parent={{ href: '/services/', label: 'Services' }} />
+    <PhotoRows rows={rows} ratio="4 / 3" />
+    <Consultation />
+</BaseLayout>
