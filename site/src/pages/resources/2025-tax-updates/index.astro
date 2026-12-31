@@ -1,0 +1,29 @@
+---
+import TaxUpdate from '../../../components/TaxUpdate.astro';
+import photo from '../../../assets/laptop-chart.jpg';
+
+const deductions = [
+    { status: 'Single Filers', amount: '$15,750', before: '$14,600' },
+    { status: 'Married Filing Jointly', amount: '$31,500', before: '$29,200' },
+    { status: 'Head of Household', amount: '$23,625', before: '$21,900' },
+];
+
+const sources = [
+    {
+        label: 'IRS announces Jan. 27 start to 2025 tax filing season',
+        href: 'https://www.irs.gov/newsroom/irs-announces-jan-27-start-to-2025-tax-filing-season-agency-continues-historic-improvements-to-expand-enhance-tools-and-filing-options-to-help-taxpayers',
+    },
+    {
+        label: '2025 and 2026 standard deduction amounts',
+        href: 'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill',
+    },
+];
+---
+<TaxUpdate
+    year={2025}
+    photo={photo}
+    alt="Two people looking at charts on a laptop"
+    deductions={deductions}
+    childCredit="$2,200"
+    sources={sources}
+/>

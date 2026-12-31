@@ -1,0 +1,29 @@
+---
+import TaxUpdate from '../../../components/TaxUpdate.astro';
+import photo from '../../../assets/taxes.jpg';
+
+const deductions = [
+    { status: 'Single Filers', amount: '$16,100', before: '$15,750' },
+    { status: 'Married Filing Jointly', amount: '$32,200', before: '$31,500' },
+    { status: 'Head of Household', amount: '$24,150', before: '$23,625' },
+];
+
+const sources = [
+    {
+        label: 'IRS tax inflation adjustments for tax year 2026',
+        href: 'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill',
+    },
+    {
+        label: 'Child Tax Credit',
+        href: 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit',
+    },
+];
+---
+<TaxUpdate
+    year={2026}
+    photo={photo}
+    alt="Going over tax paperwork with a client"
+    deductions={deductions}
+    childCredit="$2,200"
+    sources={sources}
+/>
