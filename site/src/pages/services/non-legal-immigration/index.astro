@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageBanner from '../../../components/PageBanner.astro';
+import PhotoRows from '../../../components/PhotoRows.astro';
+import Consultation from '../../../components/Consultation.astro';
+import greenCard from '../../../assets/green-card-sample.jpg';
+import client from '../../../assets/immigration.jpg';
+import workPermit from '../../../assets/work-permit-sample.jpg';
+
+const rows = [
+    {
+        photo: greenCard,
+        alt: 'Sample of a United States permanent resident card',
+        blocks: [
+            {
+                title: 'Non-Legal Immigration Services',
+                text: [
+                    'Navigating the immigration process can be daunting, but our team is here to provide comprehensive support every step of the way. From assistance with filling out intricate immigration forms to managing clerical tasks and arranging paperwork, we ensure a smooth and hassle-free experience. Trust us to streamline the process and alleviate the burden of paperwork, allowing you to focus on your immigration journey.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: client,
+        alt: 'Shaking hands with a client across the desk',
+        blocks: [
+            {
+                title: 'Immigration Questions Translation',
+                text: [
+                    'Language barriers shouldn’t hinder your immigration process. Our professional translators specialize in accurately translating immigrants’ answers to questions on immigration forms. With meticulous attention to detail and cultural sensitivity, we ensure that your responses are effectively communicated, eliminating misunderstandings and facilitating seamless communication with immigration authorities.',
+                ],
+            },
+        ],
+    },
+    {
+        photo: workPermit,
+        alt: 'Sample of a United States employment authorization card',
+        blocks: [
+            {
+                title: 'Transcription Assistance',
+                text: [
+                    'Transcribing information onto immigration forms can be time-consuming and tedious, but our team is here to simplify the process for you. We specialize in transcribing information provided solely by immigrants onto immigration forms, ensuring accuracy and compliance with regulatory requirements. Let us handle the paperwork while you focus on preparing for your immigration journey with confidence.',
+                ],
+            },
+        ],
+    },
+];
+---
+<BaseLayout
+    title="Non-Legal Immigration Assistance"
+    description="Non-legal help with immigration forms, translation and transcription in Indianapolis. We are not a law firm and cannot give legal advice."
+>
+    <PageBanner title="Non-Legal Immigration Assistance" parent={{ href: '/services/', label: 'Services' }} />
+    <PhotoRows rows={rows} ratio="8 / 5" />
+
+    <section>
+        <div class="wrap">
+            <div class="disclaimer">
+                <h2>Legal Disclaimer</h2>
+                <p>
+                    Stephen Bammy LLC is not affiliated with the USCIS or any government agency. We
+                    are not a law firm. We cannot give legal advice and our non-legal services do not
+                    substitute the advice, guidance or recommendations that a licensed attorney can
+                    provide.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <Consultation />
+</BaseLayout>
+
+<style>
+    section { padding-bottom: 110px; }
+    .disclaimer { padding: 32px 36px; background: #f9f9f9; border-left: 4px solid var(--gold); border-radius: 6px; color: var(--dark); }
+    h2 { margin-bottom: 10px; font: 600 20px/1.3 Poppins, sans-serif; }
+
+    @media (max-width: 767px) {
+        section { padding-bottom: 70px; }
+        .disclaimer { padding: 24px 22px; }
+    }
+</style>
