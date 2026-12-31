@@ -1,0 +1,77 @@
+---
+// The four reasons. Keep each one short: a title and one sentence.
+const reasons = [
+    { title: '25+ years in tax', text: 'Led by Stephen Ayorinde, a Fellow of the Institute of Chartered Accountants of Nigeria.' },
+    { title: 'Plain language', text: 'We skip the jargon and explain what we’re filing and why, so you know what you’re signing.' },
+    { title: 'Help with IRS letters', text: 'Got a notice? Bring it in. We’ll explain what it says and help you respond.' },
+    { title: 'Meet your way', text: 'Sit down with us in person, drop off your documents, or meet virtually.' },
+    ];
+---
+<section>
+    <div class="wrap">
+        <div class="head reveal">
+            <p class="kicker">Why us</p>
+            <h2>What “you first” means.</h2>
+        </div>
+
+        <ol class="cards reveal-group">
+            {reasons.map((reason, i) => (
+                <li>
+                    <div class="card">
+                        <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                        <h3>{reason.title}</h3>
+                        <p>{reason.text}</p>
+                    </div>
+                </li>
+            ))}
+        </ol>
+    </div>
+</section>
+
+<style>
+    section { padding-block: 110px; background: var(--alt); }
+
+    .head { margin-bottom: 48px; }
+    h2 { max-width: 640px; margin-top: 16px; font: 600 clamp(32px, 4vw, 48px)/1.15 Poppins, sans-serif; color: var(--ink); }
+
+    /* Four cards in a row. The <li> fades in on scroll; the .card inside it lifts on hover,
+       so the two animations don't overwrite each other */
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0; list-style: none; }
+    .card {
+        height: 100%;
+        padding: 34px 28px;
+        border: 1px solid #e7e5e4;
+        border-radius: 24px;
+        background: #fff;
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    /* The number sits in a gold circle, with black text so it stays readable */
+    .number {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--gold);
+        font: 600 17px Poppins, sans-serif;
+        color: var(--ink);
+    }
+    h3 { margin: 32px 0 10px; font: 600 22px/1.25 Poppins, sans-serif; color: var(--ink); }
+    .card p { font-size: 16px; color: var(--muted); }
+
+    /* Hover: the card lifts and gets a gold edge */
+    .card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 40px rgb(0 0 0 / 0.08); }
+
+    /* Tablets: two by two */
+    @media (max-width: 1000px) {
+        .cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Phones: one card per row */
+    @media (max-width: 767px) {
+        section { padding-block: 80px; }
+        .cards { grid-template-columns: 1fr; }
+        h3 { margin-top: 24px; }
+    }
+</style>
