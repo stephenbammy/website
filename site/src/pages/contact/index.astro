@@ -4,6 +4,44 @@ import PageBanner from '../../components/PageBanner.astro';
 import bannerPhoto from '../../assets/notary.jpg';
 
 const office = '650+N+Girls+School+Road+Suite+B30+Indianapolis+IN+46214';
+
+// The three ways to reach us. The first card is gold because calling is how people book.
+const ways = [
+    {
+        title: 'Call us',
+        main: '(317)\u00A0748-6889',
+        note: 'The quickest way to book a time or ask a question.',
+        action: 'Call now',
+        link: 'tel:+13177486889',
+        box: '0 0 512 512',
+        icon: 'M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z',
+    },
+    {
+        title: 'Email us',
+        main: 'support@<wbr>stephenbammy.com',
+        note: 'Please don’t email Social Security numbers or tax documents. Bring them in instead.',
+        action: 'Write an email',
+        link: 'mailto:support@stephenbammy.com',
+        box: '0 0 512 512',
+        icon: 'M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z',
+    },
+    {
+        title: 'Visit us',
+        main: '650 N Girls School Road, Suite B30',
+        note: 'Indianapolis, IN 46214. Walk-ins are welcome.',
+        action: 'Get directions',
+        link: `https://www.google.com/maps/dir/?api=1&destination=${office}`,
+        box: '0 0 384 512',
+        icon: 'M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z',
+    },
+];
+
+// What to have with you, by service
+const bring = [
+    { title: 'For taxes', text: 'Photo ID, Social Security cards or ITIN letters, your W-2s and 1099s, last year’s return, any letters from the IRS and your bank details for direct deposit.' },
+    { title: 'For immigration forms', text: 'Photo ID, the form you need help with and any letters you’ve received about it.' },
+    { title: 'For a notary', text: 'Photo ID and your document. Please wait to sign it until you’re with us.' },
+];
 ---
 <BaseLayout
     title="Contact Us"
@@ -11,62 +49,127 @@ const office = '650+N+Girls+School+Road+Suite+B30+Indianapolis+IN+46214';
 >
     <PageBanner title="Contact Us" photo={bannerPhoto} focus="50% 0%" />
 
-    <section>
+    <section class="reach">
         <div class="wrap">
-            <div>
-                <p class="kicker">Contact Us</p>
-                <h2 class="title">Get In Touch</h2>
+            <div class="head reveal">
+                <div>
+                    <p class="kicker">Get in touch</p>
+                    <h2>Call, write or walk in.</h2>
+                </div>
                 <p>
-                    Have a question or need assistance? Don’t hesitate to reach out to us! We’re here
-                    to help you every step of the way. Your satisfaction is our priority.
+                    Have a question, or ready to book? Pick whichever is easiest for you. You don’t
+                    need an appointment to visit.
                 </p>
-                <ul>
-                    <li>
-                        <h3>Office Location</h3>
-                        <address>650 N Girls School Road, Suite B30<br />Indianapolis, Indiana 46214</address>
-                    </li>
-                    <li>
-                        <h3>Call Us</h3>
-                        <a href="tel:+13177486889">(317) 748-6889</a>
-                    </li>
-                    <li>
-                        <h3>Email Address</h3>
-                        <a href="mailto:support@stephenbammy.com">support@stephenbammy.com</a>
-                    </li>
-                </ul>
-                <a class="btn" href={`https://www.google.com/maps/dir/?api=1&destination=${office}`}>Get directions</a>
             </div>
-            <iframe
-                src={`https://www.google.com/maps?q=${office}&z=14&output=embed`}
-                title="Map showing the Stephen Bammy LLC office"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+
+            <ul class="ways reveal-group">
+                {ways.map((way) => (
+                    <li>
+                        <div class="card">
+                            <span class="icon"><svg aria-hidden="true" fill="currentColor" viewBox={way.box}><path d={way.icon} /></svg></span>
+                            <h3>{way.title}</h3>
+                            <p class="main" set:html={way.main} />
+                            <p class="note">{way.note}</p>
+                            <a href={way.link}>{way.action} <span aria-hidden="true">→</span></a>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <section class="visit">
+        <div class="wrap grid">
+            <div class="bring reveal">
+                <h2>What to bring</h2>
+                <dl>
+                    {bring.map((item) => (
+                        <div>
+                            <dt>{item.title}</dt>
+                            <dd>{item.text}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+            <div class="map reveal">
+                <iframe
+                    src={`https://www.google.com/maps?q=${office}&z=15&output=embed`}
+                    title="Map showing the Stephen Bammy LLC office"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+            </div>
         </div>
     </section>
 </BaseLayout>
 
 <style>
-    section { padding-block: 110px; }
-    .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 70px; }
-    .title { margin: 13px 0 16px; }
+    .reach { padding-block: 110px 80px; }
+    .visit { padding-bottom: 110px; }
 
-    ul { margin: 28px 0 32px; }
-    li { padding-block: 18px; border-top: 1px solid #e6e6e6; }
-    h3 { margin-bottom: 4px; font: 500 18px/1.3 Poppins, sans-serif; color: var(--dark); }
-    address { font-style: normal; }
-    li a { overflow-wrap: anywhere; }
-    li a:hover { color: var(--gold-dark); }
+    /* Heading on the left, intro on the right, like the team section */
+    .head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 80px; align-items: end; margin-bottom: 48px; }
+    h2 { font: 500 clamp(30px, 3.6vw, 44px)/1.2 Poppins, sans-serif; color: var(--ink); }
+    .head h2 { margin-top: 16px; }
+    .head > p { font-size: 17px; color: var(--muted); }
 
-    iframe { width: 100%; height: 100%; min-height: 480px; border: 0; border-radius: 8px; background: #f4f4f4; }
+    /* Three contact cards. The <li> fades in, the .card inside it lifts on hover */
+    .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: 100%;
+        padding: 34px 30px;
+        border: 1px solid #e7e5e4;
+        border-radius: 24px;
+        background: #fff;
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 40px rgb(0 0 0 / 0.08); }
+
+    .icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 19px; }
+    h3 { margin-top: 28px; font: 500 16px/1.4 Poppins, sans-serif; color: var(--muted); }
+    .main { margin-top: 4px; font: 600 22px/1.3 Poppins, sans-serif; color: var(--ink); }
+    .note { margin: 12px 0 26px; font-size: 16px; color: var(--muted); }
+
+    /* The link covers the whole card, so you can click anywhere on it */
+    .card a { margin-top: auto; font: 600 15px/1.4 Poppins, sans-serif; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+    .card a::after { content: ''; position: absolute; inset: 0; border-radius: 24px; }
+    .card a:focus-visible { outline: none; }
+    .card a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    /* The first card is gold, with the colours swapped */
+    li:first-child .card { background: var(--gold); border-color: var(--gold); }
+    li:first-child .icon { background: var(--ink); color: var(--gold); }
+    li:first-child :is(h3, .note) { color: var(--ink); }
+    li:first-child a { text-decoration-color: var(--ink); }
+
+    /* Dark "what to bring" card on the left, map on the right */
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+    .bring { padding: 50px; border-radius: 28px; background: var(--ink); }
+    .bring h2 { margin-bottom: 26px; color: #fff; }
+    dl { margin: 0; }
+    dl div { padding: 20px 0; border-top: 1px solid #333; }
+    dl div:last-child { padding-bottom: 0; }
+    dt { font: 500 18px/1.4 Poppins, sans-serif; color: var(--gold); }
+    dd { margin: 6px 0 0; font-size: 16px; color: #ddd; }
+
+    .map { overflow: hidden; border-radius: 28px; background: #e9e6e1; }
+    iframe { display: block; width: 100%; height: 100%; min-height: 480px; border: 0; }
 
     @media (max-width: 1000px) {
-        .wrap { grid-template-columns: minmax(0, 1fr); gap: 50px; }
-        iframe { height: 420px; min-height: 0; }
+        .ways { grid-template-columns: 1fr; }
+        .grid { grid-template-columns: minmax(0, 1fr); }
+        iframe { min-height: 400px; }
     }
-
     @media (max-width: 767px) {
-        section { padding-block: 70px; }
-        iframe { height: 360px; }
+        .reach { padding-block: 80px 50px; }
+        .visit { padding-bottom: 80px; }
+        .head { grid-template-columns: 1fr; margin-bottom: 36px; }
+        .card { padding: 28px 24px; }
+        .bring { padding: 34px 26px; }
+        iframe { min-height: 360px; }
     }
 </style>
