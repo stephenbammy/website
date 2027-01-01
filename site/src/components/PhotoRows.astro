@@ -1,17 +1,20 @@
 ---
-// Photo and text side by side, swapping sides on every row
+// Photo and text side by side, swapping sides on every row.
+// Used by the service pages and the founder's profile page.
 import { Image } from 'astro:assets';
 const { rows, ratio = '1' } = Astro.props;
 ---
 <section style={`--ratio: ${ratio}`}>
     <div class="wrap">
         {rows.map((row) => (
-            <article>
-                <Image src={row.photo} alt={row.alt} />
-                <div>
+            <article class="reveal">
+                <div class="pic">
+                    <Image src={row.photo} alt={row.alt} widths={[480, 900]} sizes="(max-width: 1000px) 100vw, 480px" />
+                </div>
+                <div class="words">
                     {row.blocks.map((block) => (
                         <>
-                            <h2 class="title">{block.title}</h2>
+                            <h2>{block.title}</h2>
                             {block.text.map((paragraph) => <p>{paragraph}</p>)}
                         </>
                     ))}
@@ -35,34 +38,45 @@ const { rows, ratio = '1' } = Astro.props;
 
 <style>
     section { padding-block: 110px; }
-    .wrap { display: grid; gap: 90px; }
+    .wrap { display: grid; gap: 110px; }
 
-    article { display: grid; grid-template-columns: 420px 1fr; gap: 70px; align-items: center; }
-    article:nth-child(odd) { grid-template-columns: 1fr 420px; }
-    article:nth-child(odd) img { order: 1; }
-    img { width: 100%; aspect-ratio: var(--ratio); object-fit: cover; object-position: 50% 30%; border-radius: 8px; }
+    /* Photo on the left, then on the right, then left again */
+    article { display: grid; grid-template-columns: 480px 1fr; gap: 80px; align-items: center; }
+    article:nth-child(even) { grid-template-columns: 1fr 480px; }
+    article:nth-child(even) .pic { order: 1; }
 
-    .title { margin-bottom: 14px; }
-    p + p { margin-top: 12px; }
-    p + .title { margin-top: 32px; }
+    .pic { position: relative; isolation: isolate; }
+    img { display: block; width: 100%; aspect-ratio: var(--ratio); object-fit: cover; object-position: 50% 30%; border-radius: 24px; }
 
-    .signed { display: grid; margin-top: 24px; }
-    .signed span { font: 400 48px/1 'Cookie', cursive; color: var(--dark); }
-    .signed strong { margin-top: 8px; font: 600 18px/1.4 'Poppins', sans-serif; color: var(--dark); }
-    .signed small { font-size: 15px; }
+    /* A gold block peeking out behind each photo, like the founder's photo on the home page */
+    .pic::before { content: ''; position: absolute; inset: 18px -14px -14px 18px; z-index: -1; border-radius: 24px; background: var(--gold); }
+    article:nth-child(even) .pic::before { inset: 18px 18px -14px -14px; }
 
-    ul { display: grid; gap: 12px; margin-top: 24px; }
-    li { padding: 14px 20px; background: #f9f9f9; border-left: 4px solid var(--gold); border-radius: 4px; color: var(--dark); }
+    h2 { margin-bottom: 16px; font: 500 clamp(26px, 3vw, 36px)/1.2 Poppins, sans-serif; color: var(--ink); text-wrap: balance; }
+    .words p { max-width: 580px; font-size: 16px; color: var(--muted); }
+    p + p { margin-top: 14px; }
+    p + h2 { margin-top: 36px; }
+
+    .signed { display: grid; margin-top: 28px; }
+    .signed span { font: 400 52px/1 'Cookie', cursive; color: var(--ink); }
+    .signed strong { margin-top: 8px; font: 600 18px/1.4 Poppins, sans-serif; color: var(--ink); }
+    .signed small { font-size: 15px; color: var(--muted); }
+
+    /* Points with gold dots */
+    ul { display: grid; gap: 10px; margin-top: 24px; padding: 0; list-style: none; }
+    li { display: flex; gap: 12px; align-items: baseline; font-size: 16px; color: var(--ink); }
+    li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px); }
 
     @media (max-width: 1000px) {
-        .wrap { gap: 70px; }
+        .wrap { gap: 80px; }
         article,
-        article:nth-child(odd) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-        article:nth-child(odd) img { order: 0; }
-        img { max-width: 420px; }
+        article:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+        article:nth-child(even) .pic { order: 0; }
+        .pic { width: min(560px, 100%); }
     }
-
     @media (max-width: 767px) {
-        section { padding-block: 70px; }
+        section { padding-block: 80px; }
+        .pic::before,
+        article:nth-child(even) .pic::before { inset: 14px -8px -10px 14px; }
     }
 </style>

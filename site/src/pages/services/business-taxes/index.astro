@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageBanner from '../../../components/PageBanner.astro';
 import TaxServices from '../../../components/TaxServices.astro';
-import Consultation from '../../../components/Consultation.astro';
+import FinalCta from '../../../components/FinalCta.astro';
 import bannerPhoto from '../../../assets/laptop-chart.jpg';
 ---
 <BaseLayout
@@ -11,5 +11,5 @@ import bannerPhoto from '../../../assets/laptop-chart.jpg';
 >
     <PageBanner title="Business Taxes" photo={bannerPhoto} focus="50% 50%" parent={{ href: '/services/', label: 'Services' }} />
     <TaxServices />
-    <Consultation />
+    <FinalCta />
 </BaseLayout>

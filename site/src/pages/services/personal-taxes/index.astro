@@ -2,14 +2,14 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageBanner from '../../../components/PageBanner.astro';
 import TaxServices from '../../../components/TaxServices.astro';
-import Consultation from '../../../components/Consultation.astro';
-import bannerPhoto from '../../../assets/taxes.jpg';
+import FinalCta from '../../../components/FinalCta.astro';
+import bannerPhoto from '../../../assets/stephen-at-desk.jpg';
 ---
 <BaseLayout
     title="Personal Taxes"
     description="Personal tax preparation, IRS notice and audit support, refund help and tax planning in Indianapolis."
 >
-    <PageBanner title="Personal Taxes" photo={bannerPhoto} focus="50% 20%" parent={{ href: '/services/', label: 'Services' }} />
+    <PageBanner title="Personal Taxes" photo={bannerPhoto} focus="50% 32%" parent={{ href: '/services/', label: 'Services' }} />
     <TaxServices />
-    <Consultation />
+    <FinalCta />
 </BaseLayout>

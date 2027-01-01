@@ -2,9 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageBanner from '../../../components/PageBanner.astro';
 import PhotoRows from '../../../components/PhotoRows.astro';
-import Consultation from '../../../components/Consultation.astro';
+import FinalCta from '../../../components/FinalCta.astro';
 import paperwork from '../../../assets/notary.jpg';
 import handshake from '../../../assets/handshake.jpg';
+import bannerPhoto from '../../../assets/stephen-working.jpg';
 
 const rows = [
     {
@@ -37,7 +38,7 @@ const rows = [
     title="Notary"
     description="Notary public services in Indianapolis for property deeds, wills, powers of attorney and other important documents."
 >
-    <PageBanner title="Notary" photo={paperwork} focus="50% 0%" parent={{ href: '/services/', label: 'Services' }} />
+    <PageBanner title="Notary" photo={bannerPhoto} focus="50% 35%" parent={{ href: '/services/', label: 'Services' }} />
     <PhotoRows rows={rows} ratio="4 / 3" />
-    <Consultation />
+    <FinalCta />
 </BaseLayout>
