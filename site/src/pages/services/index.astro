@@ -106,7 +106,7 @@ const services = [
         background: #fff;
         transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
-    .card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 40px rgb(0 0 0 / 0.08); }
+    .card:hover, .card:focus-within { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 40px rgb(0 0 0 / 0.08); }
 
     /* Gold circle behind each icon */
     .icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: var(--ink); }
