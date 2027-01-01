@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
-import Consultation from '../../components/Consultation.astro';
 import taxes from '../../assets/taxes.jpg';
 import laptop from '../../assets/laptop-chart.jpg';
+import bannerPhoto from '../../assets/stephen-working.jpg';
+import FinalCta from '../../components/FinalCta.astro';
 
 const articles = [
     {
@@ -20,12 +21,35 @@ const articles = [
         text: 'As we enter the 2025 tax season, it’s essential to stay informed about key updates and changes that may impact your filing. Below is a summary of important information to help you prepare:',
     },
 ];
+
+// Official "where to mail" pages. We link instead of copying the addresses,
+// because the IRS and the state change them and a wrong address delays refunds.
+const mailing = [
+    {
+        who: 'IRS',
+        title: 'Form 1040 or 1040-SR',
+        text: 'Federal individual returns, by state, with and without a payment.',
+        href: 'https://www.irs.gov/filing/where-to-file-addresses-for-taxpayers-and-tax-professionals-filing-form-1040',
+    },
+    {
+        who: 'IRS',
+        title: 'Any other IRS form',
+        text: 'Amended returns (1040-X), estimated payments (1040-ES), business returns and more.',
+        href: 'https://www.irs.gov/filing/where-to-file-tax-returns-addresses-listed-by-return-type',
+    },
+    {
+        who: 'Indiana',
+        title: 'Indiana state returns',
+        text: 'Where to mail the IT-40 and other Indiana Department of Revenue forms.',
+        href: 'https://www.in.gov/dor/tax-forms/other-forms/mail-in-forms/',
+    },
+];
 ---
 <BaseLayout title="Resources" description="Tax updates and filing tips from Stephen Bammy LLC in Indianapolis.">
-    <PageBanner title="Resources" />
+    <PageBanner title="Resources" photo={bannerPhoto} focus="50% 35%" />
 
     <section>
-        <p class="kicker">Resources</p>
+        <p class="kicker">Tax Updates</p>
         <h2 class="title">Explore Our Latest Updates</h2>
         <p class="lead">
             Stay informed with our latest projects, updates, and resources. Discover valuable insights
@@ -45,7 +69,32 @@ const articles = [
         </ul>
     </section>
 
-    <Consultation />
+    <section class="mail">
+        <p class="kicker">Mailing a paper return?</p>
+        <h2 class="title">Where to mail your tax return</h2>
+        <p class="lead">
+            The mailing address depends on the form, your state and whether you’re including a payment.
+            These official pages always have the current address.
+        </p>
+        <ul class="links">
+            {mailing.map((link) => (
+                <li>
+                    <a href={link.href} target="_blank" rel="noopener">
+                        <span class="who">{link.who}</span>
+                        <h3>{link.title}</h3>
+                        <p>{link.text}</p>
+                        <span class="go" aria-hidden="true">Open the official page ↗</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <p class="note">
+            Filing electronically is faster and you don’t need an address at all.
+            We can e-file your return for you.
+        </p>
+    </section>
+
+    <FinalCta />
 </BaseLayout>
 
 <style>
@@ -54,15 +103,35 @@ const articles = [
     .lead { width: min(560px, 100% - 20px); margin-inline: auto; }
 
     ul { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: min(940px, 100% - 20px); margin: 44px auto 0; text-align: left; }
-    li { overflow: hidden; border-radius: 8px; box-shadow: 0 0 22px rgb(35 25 1 / 0.09); }
+    li { overflow: hidden; border-radius: 24px; box-shadow: 0 0 22px rgb(35 25 1 / 0.09); }
     img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
     li div { padding: 28px 30px 34px; }
     h3 { margin-bottom: 10px; font: 500 22px/1.3 Poppins, sans-serif; color: var(--dark); }
     .btn { margin-top: 22px; }
 
+    /* Where to mail: official links, so the addresses are always current */
+    .mail { padding-top: 0; }
+    .links { grid-template-columns: repeat(3, 1fr); width: min(1140px, 100% - 20px); }
+    .links li { overflow: visible; box-shadow: none; }
+    .links a {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: 100%;
+        padding: 28px 30px;
+        border: 1px solid #e7e5e4;
+        border-radius: 24px;
+        transition: border-color 0.2s, transform 0.2s;
+    }
+    .links a:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .links .who { align-self: start; padding: 4px 12px; border-radius: 99px; background: var(--gold); font: 500 13px Poppins, sans-serif; color: var(--ink); }
+    .links .go { margin-top: auto; padding-top: 10px; font: 600 15px Poppins, sans-serif; color: var(--ink); }
+    .note { width: min(640px, 100% - 20px); margin: 30px auto 0; font-size: 15px; color: var(--muted); text-wrap: balance; }
+
     @media (max-width: 767px) {
         section { padding-block: 70px; }
         ul { grid-template-columns: minmax(0, 1fr); }
         li div { padding: 24px 22px 28px; }
+        .links { grid-template-columns: minmax(0, 1fr); }
     }
 </style>
