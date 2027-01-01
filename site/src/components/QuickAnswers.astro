@@ -1,0 +1,85 @@
+---
+// The three questions people ask most before their first visit.
+// The full FAQ lives on the Services page.
+const questions = [
+    {
+        q: 'What should I bring for my tax return?',
+        a: 'A photo ID, Social Security cards or ITIN letters for everyone on the return, your W-2s and 1099s, last year’s return, any letters from the IRS, and your bank details for direct deposit.',
+    },
+    {
+        q: 'Do I need an appointment?',
+        a: 'No, walk-ins are welcome. If you’d like a set time, call (317)\u00A0748‑6889 or email support@stephenbammy.com.',
+    },
+    {
+        q: 'Can you give legal advice on immigration?',
+        a: 'No. We are not a law firm and do not give legal advice. We can help you fill out forms, and we translate and transcribe documents. For legal advice, please speak with a licensed immigration attorney.',
+    },
+];
+---
+<section>
+    <div class="wrap split">
+        <div class="intro reveal">
+            <p class="kicker">Quick answers</p>
+            <h2>Before you visit</h2>
+            <p>More questions? See the <a href="/services/#faq">full FAQ</a> on our Services page.</p>
+        </div>
+
+        <div class="list reveal">
+            {questions.map((item, i) => (
+                <details open={i === 0}>
+                    <summary>{item.q}</summary>
+                    <p>{item.a}</p>
+                </details>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    section { padding-block: 110px; background: var(--alt); }
+
+    /* Title on the left, questions on the right */
+    .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+    h2 { margin: 16px 0; font: 500 clamp(30px, 3.6vw, 44px)/1.2 Poppins, sans-serif; color: var(--ink); }
+    .intro a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    /* Each question opens and closes when you click it (no JavaScript needed) */
+    details { border-bottom: 1px solid #ddd; }
+    summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 24px 0;
+        font: 500 19px/1.4 Poppins, sans-serif;
+        color: var(--ink);
+        cursor: pointer;
+        list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    /* The + in a gold circle turns into a × when open */
+    summary::after {
+        content: '+';
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--gold);
+        font-size: 22px;
+        transition: transform 0.3s;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 56px 24px 0; color: var(--muted); }
+
+    @media (max-width: 860px) {
+        .split { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 767px) {
+        section { padding-block: 80px; }
+        summary { font-size: 17px; }
+        details p { padding-right: 0; }
+    }
+</style>
