@@ -4,6 +4,7 @@ import PageBanner from '../../components/PageBanner.astro';
 import Consultation from '../../components/Consultation.astro';
 import HowWeWork from '../../components/HowWeWork.astro';
 import Faq from '../../components/Faq.astro';
+import bannerPhoto from '../../assets/immigration.jpg';
 
 const services = [
     {
@@ -46,7 +47,7 @@ const services = [
     title="Services"
     description="Personal and business taxes, non-legal immigration assistance, payroll, notary and business registration in Indianapolis."
 >
-    <PageBanner title="Services" />
+    <PageBanner title="Services" photo={bannerPhoto} focus="50% 0%" />
 
     <section class="services">
         <div class="wrap">

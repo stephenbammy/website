@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
+import bannerPhoto from '../../assets/notary.jpg';
 
 const office = '650+N+Girls+School+Road+Suite+B30+Indianapolis+IN+46214';
 ---
@@ -8,7 +9,7 @@ const office = '650+N+Girls+School+Road+Suite+B30+Indianapolis+IN+46214';
     title="Contact Us"
     description="Call, email or visit Stephen Bammy LLC at 650 N Girls School Road, Suite B30, Indianapolis, Indiana 46214."
 >
-    <PageBanner title="Contact Us" />
+    <PageBanner title="Contact Us" photo={bannerPhoto} focus="50% 0%" />
 
     <section>
         <div class="wrap">
