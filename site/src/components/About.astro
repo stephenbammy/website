@@ -1,20 +1,25 @@
 ---
-import { Image } from 'astro:assets';
-import building from '../assets/building.jpg';
-import team from '../assets/team.jpg';
-
+// The opening of the About page: heading and signature on the left, the story on the right.
 const points = [
     'Learn from customer feedback',
     'High Savings Potential',
     'Professional Team',
 ];
 ---
-<section class="about">
+<section>
     <div class="wrap">
-        <div class="copy">
+        <div class="head reveal">
             <p class="kicker">Welcome To STEPHEN BAMMY LLC</p>
-            <h2 class="title">We Are Calculating The Best Opportunities For You</h2>
-            <p>
+            <h2>We Are Calculating The Best Opportunities For You</h2>
+            <div class="signed">
+                <span aria-hidden="true">Stephen</span>
+                <strong>Stephen Ayorinde</strong>
+                <small>Founder of Stephen Bammy LLC</small>
+            </div>
+        </div>
+
+        <div class="story reveal">
+            <p class="first">
                 Embark on a Journey of Confidence and Convenience with us. From maximizing your tax
                 returns to streamlining immigration processes and ensuring the authenticity of your
                 documents, we’ve got you covered.
@@ -28,68 +33,39 @@ const points = [
                 Seize the opportunity to transform your financial landscape and embark on a hassle-free
                 path to prosperity. Join hands with us today, and let’s embark on this journey together.
             </p>
-            <ul class="ticks">
-                {points.map((point) => (
-                    <li>
-                        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>
-                        {point}
-                    </li>
-                ))}
+            <ul>
+                {points.map((point) => <li>{point}</li>)}
             </ul>
-            <div class="founder">
-                <p class="signature" aria-hidden="true">Stephen</p>
-                <div>
-                    <h3>Stephen Ayorinde</h3>
-                    <p>– Founder of Stephen Bammy LLC</p>
-                </div>
-            </div>
-        </div>
-        <div class="collage">
-            <Image class="back" src={building} alt="" />
-            <Image class="front" src={team} alt="The Stephen Bammy team gathered around a laptop" width={936} />
         </div>
     </div>
 </section>
 
 <style>
-    .about { padding-block: 110px; }
-    .about .wrap { display: grid; grid-template-columns: 550px 550px; justify-content: space-between; }
-    .copy { padding: 8px 20px 0 10px; }
-    .title { margin: 18px 0 15px; }
+    section { padding-block: 110px; }
+    .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 
-    .ticks { display: grid; grid-template-columns: 265px 1fr; gap: 5px 0; margin-top: 24px; font-weight: 400; }
-    .ticks li { display: flex; align-items: center; gap: 5px; }
-    .ticks svg { flex: none; width: 12px; color: var(--gold); }
+    h2 { margin-top: 16px; font: 500 clamp(30px, 3.6vw, 44px)/1.2 Poppins, sans-serif; color: var(--ink); text-wrap: balance; }
 
-    .founder { display: grid; grid-template-columns: 230px 1fr; align-items: center; margin-top: 26px; }
-    .founder .signature { margin: 0 0 0 63px; font: 400 44px/1.2 Cookie, cursive; color: var(--dark); }
-    .founder div { padding: 8px 0 8px 50px; border-left: 1px solid #f0f0f0; }
-    .founder h3 { font: 500 20px/1.2 Poppins, sans-serif; color: var(--dark); }
-    .founder p { margin-top: 4px; font-size: 14px; }
+    /* Same signature as the Profile page */
+    .signed { display: grid; margin-top: 36px; }
+    .signed span { font: 400 52px/1 Cookie, cursive; color: var(--ink); }
+    .signed strong { margin-top: 8px; font: 600 18px/1.4 Poppins, sans-serif; color: var(--ink); }
+    .signed small { font-size: 15px; color: var(--muted); }
 
-    /* Two overlapping photos on top of two light grey triangles */
-    .collage { position: relative; height: 654px; }
-    .collage::before,
-    .collage::after { content: ''; position: absolute; background: #f4f4f4; }
-    .collage::before { top: 0; right: 0; width: 60%; height: 60%; clip-path: polygon(0 0, 100% 0, 100% 100%); }
-    .collage::after { bottom: 0; left: 0; width: 64%; height: 64%; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-    .collage img { position: absolute; z-index: 1; }
-    .back { top: 4%; left: 4%; width: 92%; height: 52%; object-fit: cover; }
-    .front { top: 20%; left: 7.5%; width: 85%; border: 20px solid #fff; }
+    /* The first paragraph is bigger and darker, the rest are quieter */
+    .story p { font-size: 17px; color: var(--muted); }
+    .story p + p { margin-top: 18px; }
+    .story .first { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.55; color: var(--ink); }
 
-    @media (max-width: 1160px) {
-        .about .wrap { grid-template-columns: minmax(0, 1fr); gap: 50px; }
-        .collage { width: min(550px, 100%); margin-inline: auto; }
+    /* Pills with a gold outline, like the founder's credentials on the home page */
+    ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    li { padding: 8px 18px; border: 1.5px solid var(--gold); border-radius: 99px; font: 500 14px/1.7 Poppins, sans-serif; color: var(--ink); }
+
+    /* Tablets and phones: one column */
+    @media (max-width: 900px) {
+        .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; }
     }
-
     @media (max-width: 767px) {
-        .about { padding-block: 70px 60px; }
-        .copy { padding: 0 10px; }
-        .ticks { grid-template-columns: 1fr; }
-        .founder { grid-template-columns: 1fr; gap: 16px; }
-        .founder .signature { margin-left: 0; }
-        .founder div { padding: 0; border: 0; }
-        .collage { height: auto; aspect-ratio: 355 / 374; }
-        .front { border-width: 12px; }
+        section { padding-block: 80px; }
     }
 </style>

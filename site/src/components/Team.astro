@@ -5,8 +5,9 @@ import anthony from '../assets/team-anthony.jpg';
 import david from '../assets/team-david.jpg';
 import daniel from '../assets/team-daniel.jpg';
 
+// Add a link to a person and their whole card becomes clickable.
 const people = [
-    { name: 'Stephen Ayorinde', role: 'CEO', photo: stephen },
+    { name: 'Stephen Ayorinde', role: 'CEO', photo: stephen, link: '/about/profile/' },
     { name: 'Anthony Ayo', role: 'Lead Consultant', photo: anthony },
     { name: 'David Oladayo', role: 'Cloud Infrastructure Engineer', photo: david },
     { name: 'Daniel Ola', role: 'Accounts & Billing', photo: daniel },
@@ -14,17 +15,22 @@ const people = [
 ---
 <section>
     <div class="wrap">
-        <p class="kicker">Our Team</p>
-        <h2 class="title">Meet Our Experts</h2>
-        <p class="lead">
-            Get acquainted with the skilled individuals who drive our services forward. Explore the
-            diverse expertise and dedication of our team members.
-        </p>
-        <ul>
+        <div class="head reveal">
+            <div>
+                <p class="kicker">Our Team</p>
+                <h2>Meet Our Experts</h2>
+            </div>
+            <p>
+                Get acquainted with the skilled individuals who drive our services forward. Explore the
+                diverse expertise and dedication of our team members.
+            </p>
+        </div>
+
+        <ul class="reveal-group">
             {people.map((person) => (
-                <li>
-                    <Image src={person.photo} alt={person.name} />
-                    <h3>{person.name}</h3>
+                <li class:list={{ linked: person.link }}>
+                    <div class="face"><Image src={person.photo} alt="" widths={[300, 600]} sizes="(max-width: 1000px) 50vw, 270px" /></div>
+                    <h3>{person.link ? <a href={person.link}>{person.name} <span aria-hidden="true">→</span></a> : person.name}</h3>
                     <p>{person.role}</p>
                 </li>
             ))}
@@ -33,21 +39,35 @@ const people = [
 </section>
 
 <style>
-    section { padding-block: 110px; text-align: center; }
-    .title { margin: 13px 0 16px; }
-    .lead { max-width: 600px; margin-inline: auto; }
+    section { padding-block: 110px; }
 
-    ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 44px; }
-    img { width: 100%; border-radius: 8px; }
-    h3 { margin-top: 18px; font: 500 18px/1.3 Poppins, sans-serif; color: var(--dark); }
+    /* Heading on the left, intro on the right */
+    .head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 80px; align-items: end; margin-bottom: 48px; }
+    h2 { margin-top: 16px; font: 500 clamp(30px, 3.6vw, 44px)/1.2 Poppins, sans-serif; color: var(--ink); }
+    .head > p { font-size: 17px; color: var(--muted); }
+
+    ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    li { position: relative; }
+    .face { overflow: hidden; border-radius: 24px; }
+    .face img { width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; transition: transform 0.4s; }
+    h3 { margin-top: 18px; font: 600 19px/1.3 Poppins, sans-serif; color: var(--ink); }
+    li p { margin-top: 4px; font-size: 16px; color: var(--muted); }
+
+    /* A linked card: the link covers the whole card, and the photo zooms in a little */
+    .linked a::after { content: ''; position: absolute; inset: 0; border-radius: 24px; }
+    .linked a:focus-visible { outline: none; }
+    .linked a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .linked:hover img { transform: scale(1.04); }
+    .linked:hover a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
     @media (max-width: 1000px) {
-        ul { grid-template-columns: 1fr 1fr; }
+        ul { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
     }
-
     @media (max-width: 767px) {
-        section { padding-block: 70px; }
-        ul { gap: 28px 16px; }
+        section { padding-block: 80px; }
+        .head { grid-template-columns: 1fr; margin-bottom: 36px; }
+        ul { gap: 28px 14px; }
         h3 { font-size: 16px; }
+        li p { font-size: 15px; }
     }
 </style>
