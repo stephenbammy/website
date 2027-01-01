@@ -4,9 +4,9 @@ import { Image } from 'astro:assets';
 import stephen from '../assets/stephen-at-desk.jpg';
 
 const points = [
-    'We Are Leading in Taxation Services',
-    'Solutions For Small & Large Business',
-    'Learn From Customer Feedback',
+    'Personal and business tax returns',
+    'Help with IRS letters and notices',
+    'Walk-ins welcome, or call to book',
 ];
 ---
 <section>
@@ -15,11 +15,11 @@ const points = [
             <Image src={stephen} alt="Stephen Ayorinde welcoming a visitor at his desk" widths={[480, 900]} sizes="(max-width: 1000px) 100vw, 480px" />
         </div>
         <div class="reveal">
-            <p class="kicker">How We Work</p>
-            <h2>Find The Right Services For Your Needs</h2>
+            <p class="kicker">How we work</p>
+            <h2>One office for the paperwork that matters.</h2>
             <p class="lead">
-                Explore our range of services tailored to your needs. From tax preparation to
-                immigration assistance and notary services.
+                Bring your questions and your documents. We’ll explain your options in plain words
+                and handle the rest with you.
             </p>
             <ul>
                 {points.map((point) => (
